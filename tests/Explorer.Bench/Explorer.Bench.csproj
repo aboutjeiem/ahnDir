@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Explorer.Bench</RootNamespace>
+    <AssemblyName>Explorer.Bench</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Explorer.Core\Explorer.Core.csproj" />
+    <ProjectReference Include="..\..\src\Explorer.Shell\Explorer.Shell.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,291 @@
+<Window x:Class="Explorer.App.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="{DynamicResource S_Settings_Title}"
+        Width="780" Height="620"
+        MinWidth="620" MinHeight="420"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        FontFamily="{StaticResource AppFontFamily}"
+        TextOptions.TextFormattingMode="Ideal"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        Background="{DynamicResource AppFallbackBackgroundBrush}"
+        PreviewKeyDown="Window_PreviewKeyDown">
+
+    <!--
+        Everything here takes effect as it is clicked: there is no OK, no Cancel and no
+        staging copy of the settings. That is what the view model's setters already do,
+        each one writing settings.json straight away, and it is the only honest shape for a
+        window the user can leave open beside the panels while they try a setting out.
+
+        Every label is a DynamicResource, so choosing another language on the first page
+        re-renders this window along with the rest of the app.
+    -->
+
+    <Window.Resources>
+        <!--
+            The shortcut reference, grouped into its sections. The source is handed over in
+            code whenever the key scheme or the language changes, because the list is
+            generated rather than written out.
+        -->
+        <CollectionViewSource x:Key="ShortcutGroups">
+            <CollectionViewSource.GroupDescriptions>
+                <PropertyGroupDescription PropertyName="Section" />
+            </CollectionViewSource.GroupDescriptions>
+        </CollectionViewSource>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TabControl x:Name="Categories"
+                    Grid.Row="0"
+                    Style="{StaticResource SettingsNavStyle}">
+
+            <!-- ============================================== general -->
+
+            <TabItem Header="{DynamicResource S_Settings_General}">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource S_Settings_Language}"
+                               Style="{StaticResource SettingsSectionStyle}" />
+
+                    <RadioButton x:Name="LanguageSystemRadio"
+                                 GroupName="Language"
+                                 Content="{DynamicResource S_Lang_System}"
+                                 Style="{StaticResource SettingsRadioStyle}"
+                                 Checked="Language_Checked" />
+                    <RadioButton x:Name="LanguageEnglishRadio"
+                                 GroupName="Language"
+                                 Content="{DynamicResource S_Lang_English}"
+                                 Style="{StaticResource SettingsRadioStyle}"
+                                 Checked="Language_Checked" />
+                    <RadioButton x:Name="LanguageKoreanRadio"
+                                 GroupName="Language"
+                                 Content="{DynamicResource S_Lang_Korean}"
+                                 Style="{StaticResource SettingsRadioStyle}"
+                                 Checked="Language_Checked" />
+                    <TextBlock Text="{DynamicResource S_Settings_LanguageHint}"
+                               Style="{StaticResource SettingsHintStyle}"
+                               Margin="0,6,0,22" />
+
+                    <TextBlock Text="{DynamicResource S_Settings_PanelLayout}"
+                               Style="{StaticResource SettingsSectionStyle}" />
+
+                    <!-- Filled in code from MainViewModel.LayoutChoices, so the toolbar
+                         menu and this page can never offer different arrangements. -->
+                    <StackPanel x:Name="LayoutOptions" Margin="0,0,0,8" />
+
+                    <TextBlock Text="{DynamicResource S_Settings_LayoutHint}"
+                               Style="{StaticResource SettingsHintStyle}"
+                               Margin="0,0,0,22" />
+
+                    <TextBlock Text="{DynamicResource S_Settings_Window}"
+                               Style="{StaticResource SettingsSectionStyle}" />
+
+                    <CheckBox Content="{DynamicResource S_Settings_ShowSidebar}"
+                              Style="{StaticResource SettingsCheckBoxStyle}"
+                              IsChecked="{Binding IsSidebarVisible}" />
+                    <TextBlock Text="{DynamicResource S_Settings_SidebarHint}"
+                               Style="{StaticResource SettingsHintStyle}"
+                               Margin="28,2,0,14" />
+
+                    <CheckBox x:Name="RecycleBinCheck"
+                              Content="{DynamicResource S_Settings_ShowRecycleBin}"
+                              Style="{StaticResource SettingsCheckBoxStyle}"
+                              IsChecked="{Binding ShowRecycleBin}" />
+                    <TextBlock Text="{DynamicResource S_Settings_RecycleBinHint}"
+                               Style="{StaticResource SettingsHintStyle}" />
+                </StackPanel>
+            </TabItem>
+
+            <!-- ============================================== view -->
+
+            <TabItem Header="{DynamicResource S_Settings_View}">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource S_Settings_Rows}"
+                               Style="{StaticResource SettingsSectionStyle}" />
+
+                    <CheckBox x:Name="ThumbnailsCheck"
+                              Content="{DynamicResource S_Settings_Previews}"
+                              Style="{StaticResource SettingsCheckBoxStyle}"
+                              IsChecked="{Binding ShowThumbnails}" />
+                    <TextBlock Text="{DynamicResource S_Settings_PreviewsHint}"
+                               Style="{StaticResource SettingsHintStyle}"
+                               Margin="28,2,0,14" />
+
+                    <CheckBox x:Name="HiddenCheck"
+                              Content="{DynamicResource S_Settings_HiddenFiles}"
+                              Style="{StaticResource SettingsCheckBoxStyle}"
+                              IsChecked="{Binding ShowHiddenItems}" />
+                    <TextBlock Text="{DynamicResource S_Settings_HiddenHint}"
+                               Style="{StaticResource SettingsHintStyle}"
+                               Margin="28,2,0,22" />
+
+                    <TextBlock Text="{DynamicResource S_Settings_QuickLook}"
+                               Style="{StaticResource SettingsSectionStyle}" />
+                    <CheckBox x:Name="AutoplayCheck"
+                              Content="{DynamicResource S_Settings_Autoplay}"
+                              Style="{StaticResource SettingsCheckBoxStyle}"
+                              IsChecked="{Binding QuickLookAutoplay}" />
+                    <TextBlock Text="{DynamicResource S_Settings_AutoplayHint}"
+                               Style="{StaticResource SettingsHintStyle}"
+                               Margin="28,2,0,14" />
+
+                    <CheckBox x:Name="ExcelPreviewCheck"
+                              Content="{DynamicResource S_Settings_ExcelPreview}"
+                              Style="{StaticResource SettingsCheckBoxStyle}"
+                              IsChecked="{Binding QuickLookExcelPreview}" />
+                    <TextBlock Text="{DynamicResource S_Settings_ExcelPreviewHint}"
+                               Style="{StaticResource SettingsHintStyle}"
+                               Margin="28,2,0,22" />
+
+                    <TextBlock Text="{DynamicResource S_Settings_Grouping}"
+                               Style="{StaticResource SettingsSectionStyle}" />
+                    <TextBlock Text="{DynamicResource S_Settings_GroupingHint}"
+                               Style="{StaticResource SettingsHintStyle}"
+                               Margin="0,0,0,22" />
+
+                    <TextBlock Text="{DynamicResource S_Settings_ContextMenu}"
+                               Style="{StaticResource SettingsSectionStyle}" />
+                    <CheckBox x:Name="ContextMenuViewCheck"
+                              Content="{DynamicResource S_Settings_ContextMenuView}"
+                              Style="{StaticResource SettingsCheckBoxStyle}"
+                              IsChecked="{Binding ContextMenuView}" />
+                    <CheckBox x:Name="ContextMenuSortCheck"
+                              Content="{DynamicResource S_Settings_ContextMenuSort}"
+                              Style="{StaticResource SettingsCheckBoxStyle}"
+                              IsChecked="{Binding ContextMenuSort}" />
+                    <CheckBox x:Name="ContextMenuGroupCheck"
+                              Content="{DynamicResource S_Settings_ContextMenuGroup}"
+                              Style="{StaticResource SettingsCheckBoxStyle}"
+                              IsChecked="{Binding ContextMenuGroup}" />
+                    <TextBlock Text="{DynamicResource S_Settings_ContextMenuHint}"
+                               Style="{StaticResource SettingsHintStyle}"
+                               Margin="0,6,0,0" />
+                </StackPanel>
+            </TabItem>
+
+            <!-- ============================================== shortcuts -->
+
+            <TabItem Header="{DynamicResource S_Settings_Shortcuts}">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource S_Settings_FunctionKeys}"
+                               Style="{StaticResource SettingsSectionStyle}" />
+
+                    <RadioButton x:Name="WindowsKeysRadio"
+                                 GroupName="KeyScheme"
+                                 Content="{DynamicResource S_Settings_KeysWindows}"
+                                 Style="{StaticResource SettingsRadioStyle}"
+                                 Checked="KeyScheme_Checked" />
+                    <TextBlock Text="{DynamicResource S_Settings_KeysWindowsHint}"
+                               Style="{StaticResource SettingsHintStyle}"
+                               Margin="28,0,0,10" />
+
+                    <RadioButton x:Name="CommanderKeysRadio"
+                                 GroupName="KeyScheme"
+                                 Content="{DynamicResource S_Settings_KeysCommander}"
+                                 Style="{StaticResource SettingsRadioStyle}"
+                                 Checked="KeyScheme_Checked" />
+                    <TextBlock Text="{DynamicResource S_Settings_KeysCommanderHint}"
+                               Style="{StaticResource SettingsHintStyle}"
+                               Margin="28,0,0,22" />
+
+                    <TextBlock Text="{DynamicResource S_Settings_ChosenShortcuts}"
+                               Style="{StaticResource SettingsSectionStyle}" />
+
+                    <!-- One row per ChosenShortcut (label, key, Change, Clear), built in
+                         code so the rows cannot drift apart. -->
+                    <Grid x:Name="ChosenShortcutRows" Margin="0,0,0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" MinWidth="200" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                    </Grid>
+
+                    <!-- Shown only while recording, when the key pressed already does
+                         something else. -->
+                    <TextBlock x:Name="ShortcutWarning"
+                               Style="{StaticResource SettingsHintStyle}"
+                               Margin="0,2,0,0"
+                               Visibility="Collapsed"
+                               Foreground="{DynamicResource ErrorBrush}" />
+
+                    <TextBlock Text="{DynamicResource S_Settings_ChosenHint}"
+                               Style="{StaticResource SettingsHintStyle}"
+                               Margin="0,2,0,22" />
+
+                    <TextBlock Text="{DynamicResource S_Settings_EveryShortcut}"
+                               Style="{StaticResource SettingsSectionStyle}" />
+
+                    <!--
+                        A reference, not an editor: rebinding keys is not here yet, and a
+                        list that claims to be editable would be worse than one that does
+                        not. The function-key rows are generated from KeyMap itself, so
+                        they cannot drift from what the keystroke actually does.
+                    -->
+                    <ItemsControl ItemsSource="{Binding Source={StaticResource ShortcutGroups}}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="150" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0"
+                                            HorizontalAlignment="Left"
+                                            Padding="7,2"
+                                            CornerRadius="4"
+                                            Background="{DynamicResource SubtleHoverBrush}"
+                                            BorderBrush="{DynamicResource CardStrokeBrush}"
+                                            BorderThickness="1">
+                                        <TextBlock Text="{Binding Gesture}"
+                                                   Style="{StaticResource BodyTextStyle}"
+                                                   FontSize="11.5"
+                                                   Foreground="{DynamicResource TextSecondaryBrush}" />
+                                    </Border>
+                                    <TextBlock Grid.Column="1"
+                                               Text="{Binding Action}"
+                                               Style="{StaticResource BodyTextStyle}"
+                                               Margin="10,0,0,0"
+                                               VerticalAlignment="Center"
+                                               TextTrimming="CharacterEllipsis" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                        <ItemsControl.GroupStyle>
+                            <GroupStyle>
+                                <GroupStyle.HeaderTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Name}"
+                                                   Style="{StaticResource BodyTextStyle}"
+                                                   FontSize="11.5"
+                                                   FontWeight="SemiBold"
+                                                   Margin="0,14,0,5"
+                                                   Foreground="{DynamicResource TextTertiaryBrush}" />
+                                    </DataTemplate>
+                                </GroupStyle.HeaderTemplate>
+                            </GroupStyle>
+                        </ItemsControl.GroupStyle>
+                    </ItemsControl>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+
+        <!-- Where the answers are kept, so a settings file can be found, backed up or
+             hand-edited without hunting for it. -->
+        <TextBlock x:Name="StorePath"
+                   Grid.Row="1"
+                   Style="{StaticResource StatusTextStyle}"
+                   Margin="14,0,14,10"
+                   TextTrimming="CharacterEllipsis" />
+    </Grid>
+</Window>

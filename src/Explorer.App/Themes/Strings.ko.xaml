@@ -1,0 +1,525 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!--
+        Korean. Key-for-key identical to Strings.en.xaml, which the self-test checks.
+
+        The encoding declaration above is not decoration: this file is the only one in the
+        tree with non-ASCII text in it, and a XAML file read as the system codepage would
+        compile into mojibake rather than fail.
+
+        Words are chosen to match what Windows itself says in Korean, so the app does not
+        invent its own vocabulary next to File Explorer's.
+    -->
+
+    <!-- ===================================================== window toolbar -->
+
+    <sys:String x:Key="S_Tip_Sidebar">사이드바 접기/펼치기</sys:String>
+    <sys:String x:Key="S_Tip_OpenOther">다른 패널에서 이 폴더 열기 (Ctrl+Right)</sys:String>
+    <sys:String x:Key="S_Tip_CopyOther">선택 항목을 다른 패널로 복사</sys:String>
+    <sys:String x:Key="S_Tip_MoveOther">선택 항목을 다른 패널로 이동</sys:String>
+    <sys:String x:Key="S_Tip_NewFolder">새 폴더 (Ctrl+Shift+N)</sys:String>
+    <sys:String x:Key="S_Tip_Clear">지우기 (Esc)</sys:String>
+    <sys:String x:Key="S_Tip_Bookmark">이 폴더 즐겨찾기 (Ctrl+B)</sys:String>
+    <sys:String x:Key="S_Tip_SyncBrowsing">동기화 탐색: 한 패널에서 하위 폴더로 들어가거나 위로 올라가면 다른 패널도 같이 움직입니다</sys:String>
+    <sys:String x:Key="S_Tip_Layout">패널 배치</sys:String>
+    <sys:String x:Key="S_Tip_History">작업 기록 (Ctrl+H)</sys:String>
+    <sys:String x:Key="S_Tip_Settings">설정</sys:String>
+    <sys:String x:Key="S_Tip_Theme">밝게 / 어둡게 전환</sys:String>
+    <sys:String x:Key="S_Filter_AllPanels">모든 패널 필터 (Ctrl+Shift+F)</sys:String>
+
+    <!-- ===================================================== sidebar -->
+
+    <sys:String x:Key="S_Sidebar_Bookmarks">즐겨찾기</sys:String>
+    <sys:String x:Key="S_Sidebar_QuickAccess">바로 가기</sys:String>
+    <sys:String x:Key="S_Sidebar_Drives">드라이브</sys:String>
+    <sys:String x:Key="S_Menu_RemoveBookmark">즐겨찾기에서 제거</sys:String>
+
+    <sys:String x:Key="S_Place_Home">홈</sys:String>
+    <sys:String x:Key="S_Place_Desktop">바탕 화면</sys:String>
+    <sys:String x:Key="S_Place_Documents">문서</sys:String>
+    <sys:String x:Key="S_Place_Downloads">다운로드</sys:String>
+    <sys:String x:Key="S_Place_Pictures">사진</sys:String>
+    <sys:String x:Key="S_Place_Music">음악</sys:String>
+    <sys:String x:Key="S_Place_Videos">비디오</sys:String>
+
+    <!-- ===================================================== panel -->
+
+    <sys:String x:Key="S_Tip_Back">뒤로 (Alt+Left)</sys:String>
+    <sys:String x:Key="S_Tip_Forward">앞으로 (Alt+Right)</sys:String>
+    <sys:String x:Key="S_Tip_Up">위로 (Backspace)</sys:String>
+    <sys:String x:Key="S_Tip_Refresh">새로 고침 (F5)</sys:String>
+    <sys:String x:Key="S_Tip_Zoom">Ctrl과 +, - 로 이 패널을 키우고 줄입니다. Ctrl+0을 누르면 100%로 돌아갑니다</sys:String>
+    <sys:String x:Key="S_Tip_Thumbnails">미리보기 표시</sys:String>
+    <sys:String x:Key="S_Tip_Hidden">숨김 항목 표시</sys:String>
+    <sys:String x:Key="S_Tip_ClearFilter">필터 지우기 (Esc)</sys:String>
+    <sys:String x:Key="S_Filter_Panel">필터</sys:String>
+    <sys:String x:Key="S_Tip_GroupBy">분류: {0}</sys:String>
+    <sys:String x:Key="S_Tip_SortBy">정렬: {0} ({1})</sys:String>
+    <sys:String x:Key="S_Tip_View">보기: {0}</sys:String>
+
+    <sys:String x:Key="S_Sort_Ascending">오름차순</sys:String>
+    <sys:String x:Key="S_Sort_Descending">내림차순</sys:String>
+
+    <sys:String x:Key="S_View_Details">자세히</sys:String>
+    <sys:String x:Key="S_View_List">목록</sys:String>
+    <sys:String x:Key="S_View_SmallIcons">작은 아이콘</sys:String>
+    <sys:String x:Key="S_View_MediumIcons">보통 아이콘</sys:String>
+    <sys:String x:Key="S_View_LargeIcons">큰 아이콘</sys:String>
+    <sys:String x:Key="S_View_ExtraLargeIcons">아주 큰 아이콘</sys:String>
+
+    <sys:String x:Key="S_Col_Name">이름</sys:String>
+    <sys:String x:Key="S_Col_Size">크기</sys:String>
+    <sys:String x:Key="S_Col_Type">유형</sys:String>
+    <sys:String x:Key="S_Col_DateModified">수정한 날짜</sys:String>
+
+    <!-- ===================================================== file menu -->
+
+    <sys:String x:Key="S_Menu_Open">열기</sys:String>
+    <sys:String x:Key="S_Menu_OpenWith">연결 프로그램...</sys:String>
+    <sys:String x:Key="S_Menu_Cut">잘라내기</sys:String>
+    <sys:String x:Key="S_Menu_Copy">복사</sys:String>
+    <sys:String x:Key="S_Menu_Paste">붙여넣기</sys:String>
+    <sys:String x:Key="S_Menu_CopyToOther">다른 패널로 복사</sys:String>
+    <sys:String x:Key="S_Menu_MoveToOther">다른 패널로 이동</sys:String>
+    <sys:String x:Key="S_Menu_Rename">이름 바꾸기</sys:String>
+    <sys:String x:Key="S_Menu_Delete">삭제</sys:String>
+    <sys:String x:Key="S_Menu_NewFolder">새 폴더</sys:String>
+    <sys:String x:Key="S_Menu_OpenTerminal">터미널에서 열기</sys:String>
+    <sys:String x:Key="S_Menu_Properties">속성</sys:String>
+
+    <!-- 네이티브 셸 메뉴에 이 앱이 덧붙이는 항목. "&"는 Win32 메뉴의 단축 문자입니다. -->
+    <sys:String x:Key="S_Shell_OpenInNewTab">새 탭에서 열기(&amp;T)</sys:String>
+    <sys:String x:Key="S_Shell_OpenInOtherPanel">다른 패널에서 열기(&amp;O)</sys:String>
+    <sys:String x:Key="S_Shell_CopyToOtherPanel">다른 패널로 복사(&amp;Y)</sys:String>
+    <sys:String x:Key="S_Shell_MoveToOtherPanel">다른 패널로 이동(&amp;V)</sys:String>
+    <sys:String x:Key="S_Shell_View">보기(&amp;V)</sys:String>
+    <sys:String x:Key="S_Shell_SortBy">정렬 기준(&amp;S)</sys:String>
+    <sys:String x:Key="S_Shell_GroupBy">분류 방법(&amp;G)</sys:String>
+    <sys:String x:Key="S_Shell_Paste">붙여넣기(&amp;P)</sys:String>
+    <sys:String x:Key="S_Shell_Refresh">새로 고침(&amp;F)</sys:String>
+
+    <!-- ===================================================== tabs -->
+
+    <sys:String x:Key="S_Tab_Duplicate">탭 복제</sys:String>
+    <sys:String x:Key="S_Tab_Pin">탭 고정</sys:String>
+    <sys:String x:Key="S_Tab_CloseUnpinned">고정 안 된 탭 닫기</sys:String>
+    <sys:String x:Key="S_Tab_Colour">탭 색</sys:String>
+    <sys:String x:Key="S_Tab_CopyPath">경로 복사</sys:String>
+    <sys:String x:Key="S_Tip_CloseTab">탭 닫기 (Ctrl+W)</sys:String>
+    <sys:String x:Key="S_Tip_NewTab">새 탭 (Ctrl+T)</sys:String>
+    <sys:String x:Key="S_Tip_AllTabs">이 패널의 모든 탭</sys:String>
+    <sys:String x:Key="S_Tip_TransferTarget">다른 패널: 활성 패널에서 복사·이동하면 여기로 옵니다</sys:String>
+
+    <sys:String x:Key="S_Color_None">없음</sys:String>
+    <sys:String x:Key="S_Color_Red">빨강</sys:String>
+    <sys:String x:Key="S_Color_Orange">주황</sys:String>
+    <sys:String x:Key="S_Color_Yellow">노랑</sys:String>
+    <sys:String x:Key="S_Color_Green">초록</sys:String>
+    <sys:String x:Key="S_Color_Blue">파랑</sys:String>
+    <sys:String x:Key="S_Color_Purple">보라</sys:String>
+    <sys:String x:Key="S_Color_Grey">회색</sys:String>
+
+    <!-- ===================================================== layouts -->
+
+    <sys:String x:Key="S_Layout_Single">패널 하나</sys:String>
+    <sys:String x:Key="S_Layout_Columns2">패널 둘, 좌우로</sys:String>
+    <sys:String x:Key="S_Layout_Rows2">패널 둘, 위아래로</sys:String>
+    <sys:String x:Key="S_Layout_Columns3">패널 셋, 좌우로</sys:String>
+    <sys:String x:Key="S_Layout_MainLeft3">패널 셋, 왼쪽이 크게</sys:String>
+    <sys:String x:Key="S_Layout_MainRight3">패널 셋, 오른쪽이 크게</sys:String>
+    <sys:String x:Key="S_Layout_Grid4">패널 넷 (2 &#215; 2)</sys:String>
+
+    <!-- ===================================================== grouping -->
+
+    <sys:String x:Key="S_Group_None">없음</sys:String>
+    <sys:String x:Key="S_Group_Name">이름</sys:String>
+    <sys:String x:Key="S_Group_Size">크기</sys:String>
+    <sys:String x:Key="S_Group_Type">유형</sys:String>
+    <sys:String x:Key="S_Group_DateModified">수정한 날짜</sys:String>
+    <sys:String x:Key="S_Group_DateCreated">만든 날짜</sys:String>
+
+    <sys:String x:Key="S_Group_Digits">0 - 9</sys:String>
+    <sys:String x:Key="S_Group_Other">기타</sys:String>
+    <sys:String x:Key="S_Group_Folders">폴더</sys:String>
+    <sys:String x:Key="S_Group_Empty">비어 있음</sys:String>
+    <sys:String x:Key="S_Group_Tiny">아주 작음 (10 KB 이하)</sys:String>
+    <sys:String x:Key="S_Group_Small">작음 (10 - 100 KB)</sys:String>
+    <sys:String x:Key="S_Group_Medium">보통 (100 KB - 1 MB)</sys:String>
+    <sys:String x:Key="S_Group_Large">큼 (1 - 16 MB)</sys:String>
+    <sys:String x:Key="S_Group_Huge">아주 큼 (16 - 128 MB)</sys:String>
+    <sys:String x:Key="S_Group_Gigantic">거대함 (128 MB 초과)</sys:String>
+    <sys:String x:Key="S_Group_Later">이후</sys:String>
+    <sys:String x:Key="S_Group_Today">오늘</sys:String>
+    <sys:String x:Key="S_Group_Yesterday">어제</sys:String>
+    <sys:String x:Key="S_Group_ThisWeek">이번 주</sys:String>
+    <sys:String x:Key="S_Group_LastWeek">지난주</sys:String>
+    <sys:String x:Key="S_Group_ThisMonth">이번 달</sys:String>
+    <sys:String x:Key="S_Group_ThisYear">올해</sys:String>
+    <sys:String x:Key="S_Group_LongAgo">오래전</sys:String>
+
+    <!-- ===================================================== status bar -->
+
+    <sys:String x:Key="S_Status_Empty">빈 폴더</sys:String>
+    <sys:String x:Key="S_Status_Filtered">{1}개 중 {0}개</sys:String>
+    <sys:String x:Key="S_Status_FoldersFiles">폴더 {0}개, 파일 {1}개</sys:String>
+    <sys:String x:Key="S_Status_Folders">폴더 {0}개</sys:String>
+    <sys:String x:Key="S_Status_Files">파일 {0}개</sys:String>
+    <sys:String x:Key="S_Status_Selected">{0}개 선택</sys:String>
+
+    <!-- ===================================================== quick look -->
+
+    <sys:String x:Key="S_QuickLook_Title">빠른 보기</sys:String>
+    <sys:String x:Key="S_QuickLook_Open">기본 앱으로 열기</sys:String>
+    <sys:String x:Key="S_QuickLook_Close">닫기 (Space 또는 Esc)</sys:String>
+    <sys:String x:Key="S_QuickLook_Loading">미리보기를 불러오는 중...</sys:String>
+    <sys:String x:Key="S_QuickLook_Play">재생 (Enter)</sys:String>
+    <sys:String x:Key="S_QuickLook_Pause">일시정지 (Enter)</sys:String>
+    <sys:String x:Key="S_QuickLook_Mute">음소거</sys:String>
+    <sys:String x:Key="S_QuickLook_Unmute">음소거 해제</sys:String>
+    <sys:String x:Key="S_QuickLook_NoPlayback">여기서 재생할 수 없는 파일입니다 (Windows에 이 형식의 코덱이 없음): {0}</sys:String>
+    <sys:String x:Key="S_QuickLook_Extract">압축 풀기</sys:String>
+    <sys:String x:Key="S_QuickLook_Outline">목차</sys:String>
+    <sys:String x:Key="S_QuickLook_ToggleOutline">목차 보이기/숨기기</sys:String>
+    <sys:String x:Key="S_Archive_ExtractInto">{0} 폴더에 압축 풀기</sys:String>
+    <sys:String x:Key="S_Archive_ExtractHere">현재 폴더에 압축 풀기</sys:String>
+    <sys:String x:Key="S_Archive_Summary">파일 {0}개, 폴더 {1}개  ·  압축 풀면 {2}</sys:String>
+    <sys:String x:Key="S_Archive_Empty">내용이 없는 압축 파일입니다.</sys:String>
+    <sys:String x:Key="S_Archive_Truncated">처음 {0}개 항목</sys:String>
+
+    <sys:String x:Key="S_Sheet_Summary">범위 {0}</sys:String>
+    <sys:String x:Key="S_Sheet_Empty">내용이 없는 시트입니다.</sys:String>
+    <sys:String x:Key="S_Sheet_TruncatedRows">처음 {0}행</sys:String>
+    <sys:String x:Key="S_Sheet_TruncatedColumns">처음 {0}열</sys:String>
+    <sys:String x:Key="S_Sheet_MoreSheets">처음 {0}개 시트</sys:String>
+    <sys:String x:Key="S_Archive_NothingToExtract">압축을 풀 내용이 없습니다.</sys:String>
+
+    <!-- ===================================================== settings window -->
+
+    <sys:String x:Key="S_Settings_Title">ahnDir 설정</sys:String>
+    <sys:String x:Key="S_Settings_General">일반</sys:String>
+    <sys:String x:Key="S_Settings_View">보기</sys:String>
+    <sys:String x:Key="S_Settings_Shortcuts">단축키</sys:String>
+    <sys:String x:Key="S_Settings_StoredIn">저장 위치: {0}</sys:String>
+
+    <sys:String x:Key="S_Settings_Language">언어</sys:String>
+    <sys:String x:Key="S_Settings_LanguageHint">고르는 즉시 바뀝니다. 폴더 이름, 파일 형식, 드라이브 이름, 마우스 오른쪽 메뉴는 Windows가 주는 글자라 Windows 언어를 그대로 따릅니다.</sys:String>
+    <sys:String x:Key="S_Lang_System">Windows 설정 따름</sys:String>
+    <sys:String x:Key="S_Lang_English">English</sys:String>
+    <sys:String x:Key="S_Lang_Korean">한국어</sys:String>
+
+    <sys:String x:Key="S_Settings_PanelLayout">패널 배치</sys:String>
+    <sys:String x:Key="S_Settings_LayoutHint">패널마다 탭을 따로 가집니다. 복사·이동은 지금 있는 패널과 그 직전에 있던 패널 사이에서 이루어집니다.</sys:String>
+    <sys:String x:Key="S_Settings_Window">창</sys:String>
+    <sys:String x:Key="S_Settings_ShowSidebar">사이드바 표시</sys:String>
+    <sys:String x:Key="S_Settings_SidebarHint">즐겨찾기, 바로 가기, 드라이브 목록. 도구 모음 단추로도 켜고 끌 수 있습니다.</sys:String>
+
+    <sys:String x:Key="S_Settings_Rows">목록</sys:String>
+    <sys:String x:Key="S_Settings_Previews">아이콘 대신 파일 미리보기 표시</sys:String>
+    <sys:String x:Key="S_Settings_PreviewsHint">기본값은 꺼짐이고, 이 창에서 유일하게 비용이 드는 설정입니다. 미리보기는 파일마다 셸을 한 번씩 부르지만, 아이콘은 폴더 전체에 대해 파일 형식마다 한 번이면 됩니다. 네트워크 드라이브나 사진이 수천 장인 폴더에서는 꺼 두세요.</sys:String>
+    <sys:String x:Key="S_Settings_HiddenFiles">숨김 및 시스템 파일 표시</sys:String>
+    <sys:String x:Key="S_Settings_HiddenHint">열려 있는 폴더를 모두 다시 읽습니다. 숨김 항목은 읽은 뒤에 거르는 것이 아니라 읽는 동안 빼기 때문입니다.</sys:String>
+    <sys:String x:Key="S_Settings_QuickLook">미리보기</sys:String>
+    <sys:String x:Key="S_Settings_Autoplay">동영상과 음악을 열자마자 재생</sys:String>
+    <sys:String x:Key="S_Settings_AutoplayHint">끄면 클릭이나 Enter를 누를 때까지 기다립니다. 화살표 키로 음악 폴더를 넘겨 볼 때 편합니다.</sys:String>
+    <sys:String x:Key="S_Settings_ExcelPreview">엑셀이 설치되어 있으면 스프레드시트를 엑셀에 맡기기</sys:String>
+    <sys:String x:Key="S_Settings_ExcelPreviewHint">엑셀 미리보기는 서식과 병합 셀, 차트까지 보여 주지만 뜨는 데 몇 초가 걸리고, 미리보기 안을 클릭해 포커스를 준 뒤에야 휠이 듣습니다. 끄면 앱이 직접 읽어 값만 바로 보여 줍니다.</sys:String>
+    <sys:String x:Key="S_Settings_Grouping">분류</sys:String>
+    <sys:String x:Key="S_Settings_GroupingHint">분류는 폴더마다, 패널 도구 모음의 분류 단추로 고릅니다. 이름·유형·크기·날짜로 나누며 구간은 파일 탐색기와 같습니다. 한 번 분류한 폴더는 어느 패널에서 열든, 다시 실행해도 그대로 열립니다. 없음을 고르면 잊습니다. 최근에 고른 200개 폴더까지 기억하며 40 KB 남짓입니다.</sys:String>
+    <sys:String x:Key="S_Settings_ContextMenu">우클릭 메뉴</sys:String>
+    <sys:String x:Key="S_Settings_ContextMenuView">폴더 우클릭 메뉴에 보기 표시</sys:String>
+    <sys:String x:Key="S_Settings_ContextMenuSort">폴더 우클릭 메뉴에 정렬 기준 표시</sys:String>
+    <sys:String x:Key="S_Settings_ContextMenuGroup">폴더 우클릭 메뉴에 분류 방법 표시</sys:String>
+    <sys:String x:Key="S_Settings_ContextMenuHint">폴더 빈 공간 우클릭 메뉴에 파일 탐색기처럼 보기·정렬 기준·분류 방법 하위 메뉴를 표시합니다.</sys:String>
+
+    <sys:String x:Key="S_Settings_FunctionKeys">기능 키</sys:String>
+    <sys:String x:Key="S_Settings_KeysWindows">파일 탐색기</sys:String>
+    <sys:String x:Key="S_Settings_KeysWindowsHint">F5는 새로 고침, F6은 다음 패널로 이동.</sys:String>
+    <sys:String x:Key="S_Settings_KeysCommander">커맨더</sys:String>
+    <sys:String x:Key="S_Settings_KeysCommanderHint">Total Commander 방식입니다. F5 다른 패널로 복사, F6 이동, F7 새 폴더, F8 삭제, Tab 패널 전환, Ctrl+R 새로 고침.</sys:String>
+    <sys:String x:Key="S_Settings_ChosenShortcuts">직접 지정하는 단축키</sys:String>
+    <sys:String x:Key="S_Settings_ChosenHint">변경을 누른 뒤 원하는 키 조합을 누르거나, 지우기로 해제할 수 있습니다. 복사와 이동은 도구 모음 버튼처럼 활성 패널에서 다른 패널로 보내고, 터미널은 활성 패널의 폴더에서 Windows 터미널(또는 PowerShell)을 엽니다.</sys:String>
+    <sys:String x:Key="S_Settings_ShortcutRecord">단축키를 누르세요...</sys:String>
+    <sys:String x:Key="S_Settings_ShortcutChange">변경</sys:String>
+    <sys:String x:Key="S_Settings_ShortcutClear">지우기</sys:String>
+    <sys:String x:Key="S_Settings_ShortcutNone">없음</sys:String>
+    <sys:String x:Key="S_Settings_ShortcutTaken">{0} — 이미 '{1}'에 쓰는 키입니다</sys:String>
+    <sys:String x:Key="S_Settings_EveryShortcut">전체 단축키</sys:String>
+
+    <!-- ===================================================== shortcut list -->
+
+    <sys:String x:Key="S_Keys_Section_Function">기능 키</sys:String>
+    <sys:String x:Key="S_Keys_Section_Navigation">이동</sys:String>
+    <sys:String x:Key="S_Keys_Section_Files">파일</sys:String>
+    <sys:String x:Key="S_Keys_Section_Tabs">탭과 패널</sys:String>
+    <sys:String x:Key="S_Keys_Section_Finding">찾기</sys:String>
+
+    <sys:String x:Key="S_Act_Refresh">목록 새로 고침</sys:String>
+    <sys:String x:Key="S_Act_SwitchPanel">다른 패널로 이동</sys:String>
+    <sys:String x:Key="S_Act_CopyOther">선택 항목을 다른 패널로 복사</sys:String>
+    <sys:String x:Key="S_Act_MoveOther">선택 항목을 다른 패널로 이동</sys:String>
+    <sys:String x:Key="S_Act_NewFolder">새 폴더</sys:String>
+    <sys:String x:Key="S_Act_Delete">휴지통으로 삭제</sys:String>
+    <sys:String x:Key="S_Act_DeletePermanently">완전히 삭제</sys:String>
+    <sys:String x:Key="S_Act_Rename">이름 바꾸기</sys:String>
+    <sys:String x:Key="S_Act_Open">선택한 항목 열기</sys:String>
+    <sys:String x:Key="S_Act_Up">한 단계 위로</sys:String>
+    <sys:String x:Key="S_Act_Back">뒤로</sys:String>
+    <sys:String x:Key="S_Act_Forward">앞으로</sys:String>
+    <sys:String x:Key="S_Act_EditPath">경로 편집</sys:String>
+    <sys:String x:Key="S_Act_QuickLook">빠른 보기</sys:String>
+    <sys:String x:Key="S_Act_Properties">속성</sys:String>
+    <sys:String x:Key="S_Act_Copy">복사</sys:String>
+    <sys:String x:Key="S_Act_CopyPath">경로 복사 (파일 탐색기처럼 큰따옴표로 감쌈)</sys:String>
+    <sys:String x:Key="S_Act_Cut">잘라내기</sys:String>
+    <sys:String x:Key="S_Act_Paste">붙여넣기</sys:String>
+    <sys:String x:Key="S_Act_SelectAll">전체 선택</sys:String>
+    <sys:String x:Key="S_Act_Duplicate">이름 지어 복제</sys:String>
+    <sys:String x:Key="S_Act_NewTab">새 탭</sys:String>
+    <sys:String x:Key="S_Act_CloseTab">탭 닫기</sys:String>
+    <sys:String x:Key="S_Act_NextTab">다음 탭</sys:String>
+    <sys:String x:Key="S_Act_PrevTab">이전 탭</sys:String>
+    <sys:String x:Key="S_Act_ChangeView">보기 바꾸기</sys:String>
+    <sys:String x:Key="S_Act_GoToTab">해당 탭으로 이동</sys:String>
+    <sys:String x:Key="S_Act_OpenInOther">이 폴더를 다른 패널에서 열기</sys:String>
+    <sys:String x:Key="S_Act_FilterPanel">이 패널만 필터</sys:String>
+    <sys:String x:Key="S_Act_FilterAll">모든 패널 필터</sys:String>
+    <sys:String x:Key="S_Act_ClearFilter">필터 지우기, 또는 이름 바꾸기 취소</sys:String>
+    <sys:String x:Key="S_Act_Bookmark">이 폴더 즐겨찾기</sys:String>
+    <sys:String x:Key="S_Act_OpenTerminal">여기서 터미널 열기</sys:String>
+    <sys:String x:Key="S_Act_ZoomIn">행 크게</sys:String>
+    <sys:String x:Key="S_Act_ZoomOut">행 작게</sys:String>
+    <sys:String x:Key="S_Act_ZoomReset">행 크기 100%로</sys:String>
+    <sys:String x:Key="S_Act_OperationHistory">작업 기록 열기</sys:String>
+
+    <!-- ===================================================== 작업 기록 -->
+
+    <sys:String x:Key="S_History_Title">작업 기록</sys:String>
+    <sys:String x:Key="S_History_Filter_All">전체 작업</sys:String>
+    <sys:String x:Key="S_History_SearchPlaceholder">파일명 또는 경로로 필터</sys:String>
+    <sys:String x:Key="S_History_OpenFolder">폴더 열기</sys:String>
+    <sys:String x:Key="S_History_Copy">상세 복사</sys:String>
+    <sys:String x:Key="S_History_Clear">기록 지우기</sys:String>
+    <sys:String x:Key="S_History_Col_Time">시간</sys:String>
+    <sys:String x:Key="S_History_Col_Action">작업</sys:String>
+    <sys:String x:Key="S_History_Col_Item">항목</sys:String>
+    <sys:String x:Key="S_History_Col_Path">경로</sys:String>
+    <sys:String x:Key="S_History_Empty">아직 기록된 파일 작업이 없습니다</sys:String>
+    <sys:String x:Key="S_History_Kind_Copy">복사</sys:String>
+    <sys:String x:Key="S_History_Kind_Move">이동</sys:String>
+    <sys:String x:Key="S_History_Kind_Delete">삭제</sys:String>
+    <sys:String x:Key="S_History_Kind_DeletePerm">영구 삭제</sys:String>
+    <sys:String x:Key="S_History_Kind_Rename">이름 바꾸기</sys:String>
+    <sys:String x:Key="S_History_Kind_NewFolder">새 폴더</sys:String>
+    <sys:String x:Key="S_History_Status_Aborted">취소됨</sys:String>
+    <sys:String x:Key="S_History_Status_Failed">실패</sys:String>
+    <sys:String x:Key="S_History_MoreItems">{0} 외 {1}개</sys:String>
+    <sys:String x:Key="S_History_Detail_From">원본</sys:String>
+    <sys:String x:Key="S_History_Detail_To">대상</sys:String>
+    <sys:String x:Key="S_History_Detail_Error">오류</sys:String>
+
+    <!-- Search window -->
+    <sys:String x:Key="S_Tip_Search">Everything으로 모든 드라이브 검색</sys:String>
+    <sys:String x:Key="S_Act_Search">파일 및 폴더 검색 (Everything)</sys:String>
+    <sys:String x:Key="S_Search_Title">검색</sys:String>
+    <sys:String x:Key="S_Search_Placeholder">이름의 일부, 또는 ext:pdf, path:projects, folder:, size:&gt;10mb, dm:thisweek ...</sys:String>
+    <sys:String x:Key="S_Search_Col_Folder">폴더</sys:String>
+    <sys:String x:Key="S_Search_ShowInPanel">패널에서 보기</sys:String>
+    <sys:String x:Key="S_Search_Open">열기</sys:String>
+    <sys:String x:Key="S_Search_KeysHint">Enter 열기  ·  Ctrl+Enter 패널에서 보기  ·  Ctrl+P 고정  ·  Ctrl+B 저장</sys:String>
+    <sys:String x:Key="S_Search_Searching">검색 중...</sys:String>
+    <sys:String x:Key="S_Search_StatusEverything">{1}개 중 {0}개  ·  Everything  ·  {2} ms</sys:String>
+    <sys:String x:Key="S_Shell_ShowInPanel">활성 패널에서 보기(&amp;S)</sys:String>
+    <sys:String x:Key="S_Shell_CopyPath">경로 복사(&amp;P)</sys:String>
+    <sys:String x:Key="S_Search_Prompt">입력하면 모든 드라이브를 검색합니다. Everything이 실행 중이면 Everything이, 아니면 ahnDir 자체 색인이 같은 문법으로 답합니다 (? 에 마우스를 올리면 문법이 나옵니다).</sys:String>
+    <sys:String x:Key="S_Search_StatusIndex">{1}개 중 {0}개  ·  ahnDir 색인 {2}개 항목  ·  {3} ms</sys:String>
+    <sys:String x:Key="S_Search_StatusIndexing">{1}개 중 {0}개  ·  ahnDir 색인 {2}개 항목, 갱신 중...  ·  {3} ms</sys:String>
+    <sys:String x:Key="S_Search_Failed">검색하지 못했습니다: {0}</sys:String>
+    <sys:String x:Key="S_Search_NoIndex">Everything이 실행 중이 아니고, 검색할 색인도 없습니다.</sys:String>
+    <sys:String x:Key="S_Search_Save">이 검색 저장 (Ctrl+B)</sys:String>
+    <sys:String x:Key="S_Search_Unsave">저장된 검색에서 삭제 (Ctrl+B)</sys:String>
+    <sys:String x:Key="S_Search_SavedList">저장된 검색</sys:String>
+    <sys:String x:Key="S_Search_NoSaved">저장된 검색이 없습니다. 별표(Ctrl+B)를 누르면 지금 검색을 이름을 붙여 저장합니다.</sys:String>
+    <sys:String x:Key="S_Menu_RemoveSavedSearch">저장된 검색 삭제</sys:String>
+    <sys:String x:Key="S_Search_SyntaxHelp">Everything이 있든 없든 됩니다:&#10;  단어 단어        이름에 두 단어 모두&#10;  a | b            둘 중 하나&#10;  !단어            이 단어는 제외&#10;  &quot;두 단어&quot;        공백을 포함한 구절&#10;  *.pdf  report?   이름 전체에 대한 와일드카드&#10;  D:\Projects\ x    \가 들어간 단어는 전체 경로와 비교&#10;  path:src         전체 경로에 포함&#10;  parent:C:\dir    그 폴더 바로 안의 항목&#10;  folder:  file:   폴더만 / 파일만 (folder:2026)&#10;  ext:pdf;docx     확장자&#10;  size:&gt;10mb  size:1mb..5mb  size:huge&#10;  dm:today  dm:thisweek  dm:2026-11  dm:&gt;2026-01-01&#10;regex:, content:, dupe: 등 나머지는 Everything에서만 됩니다.</sys:String>
+    <sys:String x:Key="S_Search_SaveAs">이 검색을 이름을 붙여 저장</sys:String>
+    <sys:String x:Key="S_Search_NameLabel">이 검색의 이름</sys:String>
+    <sys:String x:Key="S_Search_RenameLabel">새 이름</sys:String>
+    <sys:String x:Key="S_Search_NameOk">저장</sys:String>
+    <sys:String x:Key="S_Search_RenameOk">이름 바꾸기</sys:String>
+    <sys:String x:Key="S_Search_NameCancel">취소</sys:String>
+    <sys:String x:Key="S_Menu_RenameSavedSearch">이름 바꾸기</sys:String>
+    <sys:String x:Key="S_Search_Pin">이 검색을 고정하고 그 결과 안에서 검색 (Ctrl+P)</sys:String>
+    <sys:String x:Key="S_Search_Unpin">고정 해제</sys:String>
+    <sys:String x:Key="S_Search_PlaceholderPinned">고정된 결과 안에서 검색...</sys:String>
+
+    <!-- Backup window -->
+    <sys:String x:Key="S_Tip_Backup">폴더 백업</sys:String>
+    <sys:String x:Key="S_Act_Backup">백업 열기</sys:String>
+    <sys:String x:Key="S_Backup_Title">백업</sys:String>
+    <sys:String x:Key="S_Backup_Profiles">프로필</sys:String>
+    <sys:String x:Key="S_Backup_AddProfile">새 프로필</sys:String>
+    <sys:String x:Key="S_Backup_NoProfiles">프로필이 없습니다. + 를 누르면 소스 폴더와 백업이 들어갈 폴더를 묶은 프로필을 만듭니다.</sys:String>
+    <sys:String x:Key="S_Backup_NoProfileSelected">선택한 프로필 없음</sys:String>
+    <sys:String x:Key="S_Backup_NewProfileName">새 프로필</sys:String>
+    <sys:String x:Key="S_Backup_NameLabel">이 프로필의 이름</sys:String>
+    <sys:String x:Key="S_Backup_RenameLabel">새 이름</sys:String>
+    <sys:String x:Key="S_Backup_Rename">이름 바꾸기</sys:String>
+    <sys:String x:Key="S_Backup_Delete">프로필 삭제</sys:String>
+    <sys:String x:Key="S_Backup_Source">소스</sys:String>
+    <sys:String x:Key="S_Backup_Target">백업 대상</sys:String>
+    <sys:String x:Key="S_Backup_FromPanel">활성 패널</sys:String>
+    <sys:String x:Key="S_Backup_Browse">찾아보기...</sys:String>
+    <sys:String x:Key="S_Backup_Start">백업 시작</sys:String>
+    <sys:String x:Key="S_Backup_Cancel">취소</sys:String>
+    <sys:String x:Key="S_Backup_CommentLabel">코멘트 (선택). 그냥 Enter를 누르면 코멘트 없이 백업합니다.</sys:String>
+    <sys:String x:Key="S_Backup_Confirm">백업</sys:String>
+    <sys:String x:Key="S_Backup_PlanSummary">파일 {0}개 ({1}) → {2}  ·  {6} 대비 추가 {3}, 삭제 {4}, 변경 {5}</sys:String>
+    <sys:String x:Key="S_Backup_FirstBackup">없음 (첫 백업)</sys:String>
+    <sys:String x:Key="S_Backup_FirstBackupNote">첫 백업이라 파일 {0}개 모두 새 항목입니다. 여기에는 나열하지 않고 로그에 남깁니다.</sys:String>
+    <sys:String x:Key="S_Backup_Scanning">소스와 이전 백업을 읽는 중...</sys:String>
+    <sys:String x:Key="S_Backup_Copying0">복사 중...</sys:String>
+    <sys:String x:Key="S_Backup_Copying">파일 {1}개 중 {0}개 복사  ·  {3} 중 {2}  ·  {4}</sys:String>
+    <sys:String x:Key="S_Backup_Done">{0}에 백업 완료: 파일 {1}개, {2}  ·  추가 {3} 삭제 {4} 변경 {5}  ·  {7}초</sys:String>
+    <sys:String x:Key="S_Backup_DoneErrors">{0}에 백업했지만 오류 {6}개: 파일 {1}개, {2}  ·  로그를 확인하세요  ·  {7}초</sys:String>
+    <sys:String x:Key="S_Backup_Cancelled">파일 {1}개({2}) 복사 후 취소했습니다. {0}은 불완전하므로 비교 기준으로 쓰지 않습니다.</sys:String>
+    <sys:String x:Key="S_Backup_PlanCancelled">취소했습니다. 아무것도 복사하지 않았습니다.</sys:String>
+    <sys:String x:Key="S_Backup_Failed">백업하지 못했습니다: {0}</sys:String>
+    <sys:String x:Key="S_Backup_BusyClose">백업이 진행 중입니다. 먼저 취소하세요. 로그는 어느 경우든 남습니다.</sys:String>
+    <sys:String x:Key="S_Backup_Err_NoSource">소스 폴더가 없습니다.</sys:String>
+    <sys:String x:Key="S_Backup_Err_NoTarget">백업할 대상 폴더를 지정하세요.</sys:String>
+    <sys:String x:Key="S_Backup_Err_TargetInSource">백업 대상은 소스이거나 소스 안에 있을 수 없습니다. 백업할 때마다 이전 백업까지 복사하게 됩니다.</sys:String>
+    <sys:String x:Key="S_Backup_ChangesIdle">변경 내역</sys:String>
+    <sys:String x:Key="S_Backup_ChangesSince">{0} 대비 변경:  추가 {1}  삭제 {2}  변경 {3}</sys:String>
+    <sys:String x:Key="S_Backup_ChangesFirst">변경 내역: 이 폴더의 첫 백업</sys:String>
+    <sys:String x:Key="S_Backup_NoChanges">이전 백업 이후 바뀐 것이 없습니다.</sys:String>
+    <sys:String x:Key="S_Backup_History">이전 백업 (더블클릭하면 패널에서 엽니다)</sys:String>
+    <sys:String x:Key="S_Backup_NoHistory">이 폴더에는 아직 백업이 없습니다.</sys:String>
+    <sys:String x:Key="S_Backup_OpenFolder">백업 폴더 열기</sys:String>
+    <sys:String x:Key="S_Backup_OpenLog">로그 열기</sys:String>
+    <sys:String x:Key="S_Backup_Kind_Added">추가</sys:String>
+    <sys:String x:Key="S_Backup_Kind_Deleted">삭제</sys:String>
+    <sys:String x:Key="S_Backup_Kind_Changed">변경</sys:String>
+    <sys:String x:Key="S_Backup_FolderItem">폴더</sys:String>
+    <sys:String x:Key="S_Backup_Col_Kind">변경</sys:String>
+    <sys:String x:Key="S_Backup_Col_Path">경로</sys:String>
+    <sys:String x:Key="S_Backup_Col_Detail">크기, 수정한 날짜</sys:String>
+    <sys:String x:Key="S_Backup_Col_Folder">폴더</sys:String>
+    <sys:String x:Key="S_Backup_Col_Time">시작</sys:String>
+    <sys:String x:Key="S_Backup_Col_Counts">추가, 삭제, 변경</sys:String>
+    <sys:String x:Key="S_Backup_Col_Status">결과</sys:String>
+    <sys:String x:Key="S_Backup_Col_Comment">코멘트</sys:String>
+    <sys:String x:Key="S_Backup_Status_Completed">완료</sys:String>
+    <sys:String x:Key="S_Backup_Status_CompletedWithErrors">오류 있음</sys:String>
+    <sys:String x:Key="S_Backup_Status_Cancelled">취소됨</sys:String>
+    <sys:String x:Key="S_BackupLog_Started">시작</sys:String>
+    <sys:String x:Key="S_BackupLog_Finished">끝</sys:String>
+    <sys:String x:Key="S_BackupLog_Status">결과</sys:String>
+    <sys:String x:Key="S_BackupLog_Source">소스</sys:String>
+    <sys:String x:Key="S_BackupLog_Destination">백업 위치</sys:String>
+    <sys:String x:Key="S_BackupLog_Comment">코멘트</sys:String>
+    <sys:String x:Key="S_BackupLog_ComparedWith">비교 기준</sys:String>
+    <sys:String x:Key="S_BackupLog_FirstBackup">(첫 백업)</sys:String>
+    <sys:String x:Key="S_BackupLog_Copied">복사</sys:String>
+    <sys:String x:Key="S_BackupLog_CopiedValue">파일 {1}개 중 {0}개, {2}</sys:String>
+    <sys:String x:Key="S_BackupLog_Added">추가</sys:String>
+    <sys:String x:Key="S_BackupLog_Deleted">삭제</sys:String>
+    <sys:String x:Key="S_BackupLog_Changed">변경</sys:String>
+    <sys:String x:Key="S_BackupLog_Errors">오류</sys:String>
+    <sys:String x:Key="S_BackupLog_Skipped">건너뜀 (링크는 따라가지 않음, 또는 읽을 수 없음)</sys:String>
+    <sys:String x:Key="S_Backup_ExcludeHeader">제외할 항목</sys:String>
+    <sys:String x:Key="S_Backup_ExcludeExtensions">확장자</sys:String>
+    <sys:String x:Key="S_Backup_ExcludeExtensionsTip">건너뛸 확장자를 쉼표로 구분해 적습니다: tmp, bak, log. 점과 앞의 *는 써도 되고 안 써도 됩니다.</sys:String>
+    <sys:String x:Key="S_Backup_ExcludeNames">파일 이름</sys:String>
+    <sys:String x:Key="S_Backup_ExcludeNamesTip">건너뛸 파일 이름을 쉼표로 구분해 적습니다. *와 ?를 쓸 수 있습니다: Thumbs.db, ~$*, *.part. 경로가 아니라 이름입니다.</sys:String>
+    <sys:String x:Key="S_Backup_ExcludeFolders">폴더 이름</sys:String>
+    <sys:String x:Key="S_Backup_ExcludeFoldersTip">건너뛸 폴더 이름을 쉼표로 구분해 적습니다. *와 ?를 쓸 수 있습니다: node_modules, .git, obj. 그 폴더 전체가 안에 들어있는 것까지 모두 빠집니다.</sys:String>
+    <sys:String x:Key="S_BackupLog_Excluded">제외함</sys:String>
+    <sys:String x:Key="S_BackupLog_StatusCompleted">완료</sys:String>
+    <sys:String x:Key="S_BackupLog_StatusCompletedWithErrors">완료 (오류 있음)</sys:String>
+    <sys:String x:Key="S_BackupLog_StatusCancelled">취소됨 (불완전)</sys:String>
+    <sys:String x:Key="S_Error_Clipboard">클립보드에 쓰지 못했습니다.</sys:String>
+    <sys:String x:Key="S_Error_PathNotFound">경로를 찾을 수 없습니다:</sys:String>
+    <sys:String x:Key="S_Network_Connect">다른 계정으로 연결...</sys:String>
+    <sys:String x:Key="S_Network_ConnectTip">Windows 창에서 이 공유의 사용자 이름과 암호를 입력합니다</sys:String>
+    <sys:String x:Key="S_Tip_MapNetworkDrive">네트워크 드라이브 연결</sys:String>
+    <sys:String x:Key="S_Menu_DisconnectDrive">연결 끊기(&amp;D)</sys:String>
+
+    <!-- Recycle Bin -->
+    <sys:String x:Key="S_RecycleBin">휴지통</sys:String>
+    <sys:String x:Key="S_RecycleBin_Summary">{0}개, {1}</sys:String>
+    <sys:String x:Key="S_RecycleBin_Empty">비어 있음</sys:String>
+    <sys:String x:Key="S_RecycleBin_Off">사용 안 함</sys:String>
+    <sys:String x:Key="S_RecycleBin_Tip">파일 탐색기에서 휴지통을 엽니다. 복원은 거기서 할 수 있습니다</sys:String>
+    <sys:String x:Key="S_Menu_OpenRecycleBin">파일 탐색기에서 열기</sys:String>
+    <sys:String x:Key="S_Menu_EmptyRecycleBin">휴지통 비우기</sys:String>
+    <sys:String x:Key="S_Settings_ShowRecycleBin">바로 가기에 휴지통 표시</sys:String>
+    <sys:String x:Key="S_Settings_RecycleBinHint">들어 있는 개수와 용량도 함께 표시합니다. 클릭하면 파일 탐색기에서 열리고, 오른쪽 클릭 메뉴로 비울 수 있습니다.</sys:String>
+
+    <!-- Operation toasts -->
+    <sys:String x:Key="S_Toast_Starting">준비 중...</sys:String>
+    <sys:String x:Key="S_Toast_Copying">복사 중</sys:String>
+    <sys:String x:Key="S_Toast_Moving">이동 중</sys:String>
+    <sys:String x:Key="S_Toast_Deleting">삭제 중</sys:String>
+    <sys:String x:Key="S_Toast_Copied">복사 완료</sys:String>
+    <sys:String x:Key="S_Toast_Moved">이동 완료</sys:String>
+    <sys:String x:Key="S_Toast_Deleted">삭제 완료</sys:String>
+    <sys:String x:Key="S_Toast_Aborted">{0} 취소됨</sys:String>
+    <sys:String x:Key="S_Toast_Failed">{0} 실패</sys:String>
+    <sys:String x:Key="S_Toast_AbortedDetail">끝나기 전에 멈췄습니다. 일부는 처리됐을 수 있습니다.</sys:String>
+    <sys:String x:Key="S_Toast_To">{0}(으)로</sys:String>
+    <sys:String x:Key="S_Toast_ToRecycleBin">휴지통으로</sys:String>
+    <sys:String x:Key="S_Toast_Permanently">영구 삭제</sys:String>
+    <sys:String x:Key="S_Toast_ItemsDone">항목 {0}개</sys:String>
+    <sys:String x:Key="S_Toast_OpenHistory">클릭하면 작업 기록을 엽니다</sys:String>
+    <sys:String x:Key="S_Toast_Close">닫기</sys:String>
+
+    <!-- Batch rename -->
+    <sys:String x:Key="S_Shell_BatchRename">일괄 이름 바꾸기(&amp;B)...</sys:String>
+    <sys:String x:Key="S_Menu_BatchRename">일괄 이름 바꾸기...</sys:String>
+    <sys:String x:Key="S_Act_BatchRename">선택 항목 일괄 이름 바꾸기</sys:String>
+    <sys:String x:Key="S_Rename_Title">일괄 이름 바꾸기 - 항목 {0}개</sys:String>
+    <sys:String x:Key="S_Rename_Find">찾을 내용</sys:String>
+    <sys:String x:Key="S_Rename_Replace">바꿀 내용</sys:String>
+    <sys:String x:Key="S_Rename_Regex">정규식</sys:String>
+    <sys:String x:Key="S_Rename_MatchCase">대소문자 구분</sys:String>
+    <sys:String x:Key="S_Rename_Extension">확장자 포함</sys:String>
+    <sys:String x:Key="S_Rename_Start">시작 번호</sys:String>
+    <sys:String x:Key="S_Rename_Hint">{n} 또는 {n:000} = 항목 번호  ·  정규식에서 $1, ${이름} = 그룹  ·  찾을 내용을 비우면 이름 전체를 바꿉니다 (photo_{n:000})  ·  확장자 포함을 켜지 않으면 확장자는 그대로</sys:String>
+    <sys:String x:Key="S_Rename_RegexError">패턴 오류: {0}</sys:String>
+    <sys:String x:Key="S_Rename_Col_Old">현재 이름</sys:String>
+    <sys:String x:Key="S_Rename_Col_New">새 이름</sys:String>
+    <sys:String x:Key="S_Rename_Col_Status">상태</sys:String>
+    <sys:String x:Key="S_Rename_Status_Unchanged">변경 없음</sys:String>
+    <sys:String x:Key="S_Rename_Status_Ready">바뀜</sys:String>
+    <sys:String x:Key="S_Rename_Status_Invalid">쓸 수 없는 이름</sys:String>
+    <sys:String x:Key="S_Rename_Status_Duplicate">이름이 겹침</sys:String>
+    <sys:String x:Key="S_Rename_Status_Exists">이미 있는 이름</sys:String>
+    <sys:String x:Key="S_Rename_Summary">바뀜 {0}개  ·  변경 없음 {1}개  ·  문제 {2}개</sys:String>
+    <sys:String x:Key="S_Rename_Run">이름 바꾸기</sys:String>
+    <sys:String x:Key="S_Rename_Cancel">취소</sys:String>
+    <sys:String x:Key="S_Rename_Working">이름 바꾸는 중...</sys:String>
+    <sys:String x:Key="S_Rename_Failed">이름을 바꾸지 못했습니다: {0}</sys:String>
+    <sys:String x:Key="S_Toast_Renaming">이름 바꾸는 중</sys:String>
+    <sys:String x:Key="S_Toast_Renamed">이름 바꾸기 완료</sys:String>
+    <sys:String x:Key="S_Toast_InFolder">{0} 안에서</sys:String>
+
+    <!-- Profiles -->
+    <sys:String x:Key="S_Tip_Profile">프로필: 다른 프로필은 새 창에서 열립니다</sys:String>
+    <sys:String x:Key="S_Profile_Default">기본</sys:String>
+    <sys:String x:Key="S_Profile_SaveAsNew">현재 창을 새 프로필로 저장...</sys:String>
+    <sys:String x:Key="S_Profile_Rename">이 프로필 이름 바꾸기...</sys:String>
+    <sys:String x:Key="S_Profile_Delete">프로필 삭제</sys:String>
+    <sys:String x:Key="S_Profile_NoOthers">다른 프로필 없음</sys:String>
+    <sys:String x:Key="S_Profile_NewTitle">새 프로필</sys:String>
+    <sys:String x:Key="S_Profile_RenameTitle">프로필 이름 바꾸기</sys:String>
+    <sys:String x:Key="S_Profile_NameLabel">프로필 이름. 지금 이 창 그대로(탭, 레이아웃, 즐겨찾기, 저장된 검색, 설정)에서 시작합니다.</sys:String>
+    <sys:String x:Key="S_Profile_NewDefaultName">프로필 {0}</sys:String>
+    <sys:String x:Key="S_Profile_DeleteConfirm">"{0}" 프로필을 삭제할까요? 프로필 폴더는 휴지통으로 옮겨집니다.</sys:String>
+    <sys:String x:Key="S_Profile_DeleteOpen">"{0}" 프로필이 다른 창에서 열려 있습니다. 그 창을 먼저 닫으세요.</sys:String>
+    <sys:String x:Key="S_Prompt_Ok">확인</sys:String>
+    <sys:String x:Key="S_Prompt_Cancel">취소</sys:String>
+
+</ResourceDictionary>

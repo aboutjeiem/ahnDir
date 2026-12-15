@@ -1,0 +1,425 @@
+<Window x:Class="Explorer.App.Views.SearchWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:imaging="clr-namespace:Explorer.App.Imaging"
+        mc:Ignorable="d"
+        Title="{DynamicResource S_Search_Title}"
+        Width="1180" Height="640"
+        MinWidth="760" MinHeight="340"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        FontFamily="{StaticResource AppFontFamily}"
+        TextOptions.TextFormattingMode="Ideal"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        Background="{DynamicResource AppFallbackBackgroundBrush}"
+        PreviewKeyDown="Window_PreviewKeyDown">
+
+    <!--
+        Search over every drive through Everything, or the app's own index when Everything
+        is not running. The rows are FsEntry, the panels' own row type, so the icons and the
+        size and date formatting are the panels' too. Saved searches are the sidebar on the
+        left; pinned searches are the chips at the start of the query box.
+    -->
+
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220" MinWidth="150" />
+            <ColumnDefinition Width="8" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- ================================================ saved searches -->
+
+        <Border Grid.Column="0"
+                Background="{DynamicResource SolidSurfaceBrush}"
+                BorderBrush="{DynamicResource CardStrokeBrush}"
+                BorderThickness="1"
+                CornerRadius="6"
+                SnapsToDevicePixels="True">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top" Margin="12,8,6,4">
+                    <TextBlock Text="{DynamicResource S_Search_SavedList}"
+                               Style="{StaticResource SidebarHeaderStyle}"
+                               Margin="0"
+                               VerticalAlignment="Center" />
+                    <Button x:Name="AddFavoriteButton"
+                            HorizontalAlignment="Right"
+                            Style="{StaticResource ToolButtonStyle}"
+                            Width="26" Height="26"
+                            FontSize="12"
+                            Content="&#xE710;"
+                            ToolTip="{DynamicResource S_Search_SaveAs}"
+                            Click="AddFavoriteButton_Click" />
+                </Grid>
+
+                <!-- Naming a search being saved, or renaming one: shown only while asked. -->
+                <Border x:Name="NamingPanel"
+                        DockPanel.Dock="Bottom"
+                        Margin="8"
+                        Padding="8"
+                        CornerRadius="5"
+                        Background="{DynamicResource SubtleHoverBrush}"
+                        Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock x:Name="NamingLabel"
+                                   Style="{StaticResource StatusTextStyle}"
+                                   Margin="0,0,0,4" />
+                        <Border Height="28"
+                                Background="{DynamicResource SolidSurfaceBrush}"
+                                BorderBrush="{DynamicResource AccentBrush}"
+                                BorderThickness="1"
+                                CornerRadius="4">
+                            <TextBox x:Name="NameBox"
+                                     Style="{StaticResource AddressBoxStyle}" />
+                        </Border>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,6,0,0">
+                            <Button x:Name="NamingOkButton"
+                                    Padding="10,3" Margin="0,0,6,0"
+                                    Click="NamingOk_Click" />
+                            <Button Content="{DynamicResource S_Search_NameCancel}"
+                                    Padding="10,3"
+                                    Click="NamingCancel_Click" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Grid>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <ItemsControl x:Name="FavoriteList" Margin="4,0,4,4">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Style="{StaticResource SidebarItemStyle}"
+                                            Height="Auto"
+                                            Padding="8,5"
+                                            HorizontalContentAlignment="Stretch"
+                                            Click="Favorite_Click"
+                                            ToolTip="{Binding Description}">
+                                        <Button.ContextMenu>
+                                            <ContextMenu>
+                                                <MenuItem Header="{DynamicResource S_Menu_RenameSavedSearch}"
+                                                          Click="RenameFavorite_Click" />
+                                                <MenuItem Header="{DynamicResource S_Menu_RemoveSavedSearch}"
+                                                          Click="RemoveFavorite_Click" />
+                                            </ContextMenu>
+                                        </Button.ContextMenu>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0"
+                                                       Text="&#xE735;"
+                                                       Style="{StaticResource GlyphStyle}"
+                                                       FontSize="12"
+                                                       Width="20"
+                                                       VerticalAlignment="Top"
+                                                       Margin="0,3,0,0"
+                                                       Foreground="{DynamicResource AccentBrush}" />
+                                            <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                                                <TextBlock Text="{Binding Name}"
+                                                           Style="{StaticResource BodyTextStyle}"
+                                                           TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{Binding Description}"
+                                                           Style="{StaticResource StatusTextStyle}"
+                                                           FontSize="11"
+                                                           Foreground="{DynamicResource TextTertiaryBrush}"
+                                                           TextTrimming="CharacterEllipsis" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <TextBlock x:Name="NoFavoritesText"
+                               Text="{DynamicResource S_Search_NoSaved}"
+                               Style="{StaticResource StatusTextStyle}"
+                               Foreground="{DynamicResource TextTertiaryBrush}"
+                               TextWrapping="Wrap"
+                               Margin="14,4,14,0"
+                               VerticalAlignment="Top"
+                               Visibility="Collapsed" />
+                </Grid>
+            </DockPanel>
+        </Border>
+
+        <GridSplitter Grid.Column="1"
+                      Width="8"
+                      HorizontalAlignment="Stretch"
+                      Background="Transparent"
+                      ResizeBehavior="PreviousAndNext" />
+
+        <Grid Grid.Column="2">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- ================================================ query & actions -->
+
+        <Grid Grid.Row="0" Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    Height="34"
+                    Margin="0,0,8,0"
+                    Background="{DynamicResource SolidSurfaceBrush}"
+                    BorderBrush="{DynamicResource CardStrokeBrush}"
+                    BorderThickness="1"
+                    CornerRadius="5"
+                    SnapsToDevicePixels="True">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0"
+                               Text="&#xE721;"
+                               Style="{StaticResource GlyphStyle}"
+                               FontSize="13"
+                               Margin="10,0,0,0"
+                               Foreground="{DynamicResource TextTertiaryBrush}" />
+
+                    <!-- Pinned searches: the query searches within every one of them. -->
+                    <ItemsControl x:Name="PinnedList"
+                                  Grid.Column="1"
+                                  ItemsSource="{Binding Pinned}"
+                                  Margin="6,0,0,0"
+                                  VerticalAlignment="Center">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="0,0,4,0"
+                                        Padding="6,1,2,1"
+                                        CornerRadius="4"
+                                        Background="{DynamicResource SubtleHoverBrush}"
+                                        BorderBrush="{DynamicResource AccentBrush}"
+                                        BorderThickness="1"
+                                        ToolTip="{Binding}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE718;"
+                                                   Style="{StaticResource GlyphStyle}"
+                                                   FontSize="10"
+                                                   Margin="0,0,4,0"
+                                                   Foreground="{DynamicResource AccentBrush}" />
+                                        <TextBlock Text="{Binding}"
+                                                   Style="{StaticResource BodyTextStyle}"
+                                                   MaxWidth="180"
+                                                   VerticalAlignment="Center"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <Button Style="{StaticResource ToolButtonStyle}"
+                                                Width="18" Height="18" Margin="2,0,0,0"
+                                                FontSize="8"
+                                                Content="&#xE711;"
+                                                ToolTip="{DynamicResource S_Search_Unpin}"
+                                                Click="Unpin_Click" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <Grid Grid.Column="2">
+                        <TextBlock x:Name="QueryPlaceholder"
+                                   Text="{DynamicResource S_Search_Placeholder}"
+                                   Style="{StaticResource BodyTextStyle}"
+                                   Margin="8,0,0,0"
+                                   VerticalAlignment="Center"
+                                   IsHitTestVisible="False"
+                                   TextTrimming="CharacterEllipsis"
+                                   Foreground="{DynamicResource TextTertiaryBrush}" />
+                        <TextBox x:Name="QueryBox"
+                                 Style="{StaticResource AddressBoxStyle}"
+                                 FontSize="14"
+                                 Text="{Binding Query, UpdateSourceTrigger=PropertyChanged}"
+                                 TextChanged="QueryBox_TextChanged"
+                                 PreviewKeyDown="QueryBox_PreviewKeyDown" />
+                    </Grid>
+
+                    <StackPanel Grid.Column="3" Orientation="Horizontal">
+                    <!-- The query syntax, for when Everything is not there to explain it. -->
+                    <TextBlock Text="&#xE897;"
+                               Style="{StaticResource GlyphStyle}"
+                               FontSize="13"
+                               Margin="0,0,8,0"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextTertiaryBrush}"
+                               Background="Transparent"
+                               ToolTipService.ShowDuration="60000"
+                               ToolTipService.InitialShowDelay="200">
+                        <TextBlock.ToolTip>
+                            <TextBlock Text="{DynamicResource S_Search_SyntaxHelp}"
+                                       FontFamily="Cascadia Mono, Consolas, Malgun Gothic"
+                                       FontSize="12"
+                                       LineHeight="19" />
+                        </TextBlock.ToolTip>
+                    </TextBlock>
+
+                    <!-- Pin this search (Ctrl+P): what is typed next searches within it. -->
+                    <Button x:Name="PinButton"
+                            Style="{StaticResource ToolButtonStyle}"
+                            Width="26" Height="26" Margin="0,0,2,0"
+                            FontSize="13"
+                            Content="&#xE718;"
+                            ToolTip="{DynamicResource S_Search_Pin}"
+                            IsEnabled="False"
+                            Click="PinButton_Click" />
+
+                    <!-- Save this search (Ctrl+B): filled while the search is saved. -->
+                    <Button x:Name="SaveSearchButton"
+                            Style="{StaticResource ToolButtonStyle}"
+                            Width="26" Height="26" Margin="0,0,2,0"
+                            FontSize="13"
+                            Content="&#xE734;"
+                            IsEnabled="False"
+                            Click="SaveSearchButton_Click" />
+                    <Button x:Name="ClearQueryButton"
+                            Style="{StaticResource ToolButtonStyle}"
+                            Width="26" Height="26" Margin="0,0,4,0"
+                            FontSize="11"
+                            Content="&#xE711;"
+                            ToolTip="{DynamicResource S_Tip_Clear}"
+                            Visibility="Collapsed"
+                            Click="ClearQueryButton_Click" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="RevealButton"
+                        Content="{DynamicResource S_Search_ShowInPanel}"
+                        ToolTip="Ctrl+Enter"
+                        Padding="10,4" Margin="0,0,6,0"
+                        IsEnabled="False"
+                        Click="RevealButton_Click" />
+                <Button x:Name="OpenButton"
+                        Content="{DynamicResource S_Search_Open}"
+                        ToolTip="Enter"
+                        Padding="10,4"
+                        IsEnabled="False"
+                        Click="OpenButton_Click" />
+            </StackPanel>
+        </Grid>
+
+        <!-- ================================================ results -->
+
+        <Border Grid.Row="1"
+                Background="{DynamicResource SolidSurfaceBrush}"
+                BorderBrush="{DynamicResource CardStrokeBrush}"
+                BorderThickness="1"
+                CornerRadius="6"
+                SnapsToDevicePixels="True">
+            <Grid>
+                <ListView x:Name="ResultList"
+                          Style="{StaticResource FileListStyle}"
+                          ItemsSource="{Binding Results}"
+                          SelectionMode="Extended"
+                          VirtualizingPanel.IsVirtualizing="True"
+                          VirtualizingPanel.VirtualizationMode="Recycling"
+                          SelectionChanged="ResultList_SelectionChanged"
+                          MouseDoubleClick="ResultList_MouseDoubleClick"
+                          PreviewMouseLeftButtonDown="ResultList_PreviewMouseLeftButtonDown"
+                          PreviewMouseMove="ResultList_PreviewMouseMove"
+                          PreviewMouseRightButtonUp="ResultList_PreviewMouseRightButtonUp"
+                          PreviewKeyDown="ResultList_PreviewKeyDown"
+                          GridViewColumnHeader.Click="ColumnHeader_Click">
+                    <ListView.View>
+                        <GridView AllowsColumnReorder="False"
+                                  ColumnHeaderContainerStyle="{StaticResource ColumnHeaderStyle}">
+                            <GridViewColumn x:Name="NameColumn" Width="300">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Grid Width="20" Height="20" Margin="0,0,8,0">
+                                                <TextBlock Text="{Binding Converter={StaticResource GlyphConverter}}"
+                                                           Visibility="{Binding Source, ElementName=RowIcon, Converter={StaticResource NullToVisibilityConverter}}"
+                                                           Style="{StaticResource GlyphStyle}"
+                                                           Foreground="{DynamicResource TextTertiaryBrush}" />
+                                                <imaging:FileIcon x:Name="RowIcon"
+                                                                  Width="16" Height="16"
+                                                                  HorizontalAlignment="Center"
+                                                                  VerticalAlignment="Center"
+                                                                  Entry="{Binding}"
+                                                                  ShowThumbnails="False" />
+                                            </Grid>
+                                            <TextBlock Text="{Binding Name}"
+                                                       Style="{StaticResource BodyTextStyle}"
+                                                       VerticalAlignment="Center"
+                                                       TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <GridViewColumn x:Name="FolderColumn" Width="400">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Directory}"
+                                                   Style="{StaticResource StatusTextStyle}"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   ToolTip="{Binding Directory}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <GridViewColumn x:Name="SizeColumn" Width="90"
+                                            HeaderContainerStyle="{StaticResource ColumnHeaderRightStyle}">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Converter={StaticResource SizeConverter}}"
+                                                   Style="{StaticResource StatusTextStyle}"
+                                                   HorizontalAlignment="Right" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <GridViewColumn x:Name="ModifiedColumn" Width="150">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding LastWriteLocal, Converter={StaticResource DateConverter}}"
+                                                   Style="{StaticResource StatusTextStyle}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </Grid>
+        </Border>
+
+        <!-- ================================================ status -->
+
+        <Grid Grid.Row="2" Margin="2,8,2,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="StatusLine"
+                       Grid.Column="0"
+                       Text="{Binding StatusText}"
+                       Style="{StaticResource StatusTextStyle}"
+                       TextTrimming="CharacterEllipsis" />
+            <TextBlock Grid.Column="1"
+                       Text="{DynamicResource S_Search_KeysHint}"
+                       Style="{StaticResource StatusTextStyle}"
+                       Foreground="{DynamicResource TextTertiaryBrush}"
+                       Margin="12,0,0,0" />
+        </Grid>
+        </Grid>
+    </Grid>
+</Window>

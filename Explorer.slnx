@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Explorer.App/Explorer.App.csproj" />
+    <Project Path="src/Explorer.Core/Explorer.Core.csproj" />
+    <Project Path="src/Explorer.Shell/Explorer.Shell.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Explorer.Bench/Explorer.Bench.csproj" />
+  </Folder>
+</Solution>

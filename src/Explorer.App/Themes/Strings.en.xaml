@@ -1,0 +1,531 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!--
+        Every word the app says, in English.
+
+        This file and Strings.ko.xaml must stay key-for-key identical, exactly like the two
+        palettes: App.ApplyLanguage swaps one for the other and every string is consumed
+        through DynamicResource, so a missing key here is a control that renders its own
+        key or nothing at all. The self-test compares the two key sets.
+
+        What is NOT here, on purpose: anything Windows itself words. The native context
+        menu, the Type column, drive labels, the Properties dialog and shell error text all
+        come from the shell already translated into the user's Windows language, and
+        re-wording them here would make the app disagree with File Explorer.
+    -->
+
+    <!-- ===================================================== window toolbar -->
+
+    <sys:String x:Key="S_Tip_Sidebar">Toggle sidebar</sys:String>
+    <sys:String x:Key="S_Tip_OpenOther">Open folder in other panel (Ctrl+Right)</sys:String>
+    <sys:String x:Key="S_Tip_CopyOther">Copy selection to other panel</sys:String>
+    <sys:String x:Key="S_Tip_MoveOther">Move selection to other panel</sys:String>
+    <sys:String x:Key="S_Tip_NewFolder">New folder (Ctrl+Shift+N)</sys:String>
+    <sys:String x:Key="S_Tip_Clear">Clear (Esc)</sys:String>
+    <sys:String x:Key="S_Tip_Bookmark">Bookmark this folder (Ctrl+B)</sys:String>
+    <sys:String x:Key="S_Tip_SyncBrowsing">Synchronised browsing: entering a subfolder or going up in one panel does the same in the others</sys:String>
+    <sys:String x:Key="S_Tip_Layout">Panel layout</sys:String>
+    <sys:String x:Key="S_Tip_History">Operation history (Ctrl+H)</sys:String>
+    <sys:String x:Key="S_Tip_Settings">Settings</sys:String>
+    <sys:String x:Key="S_Tip_Theme">Toggle light / dark</sys:String>
+    <sys:String x:Key="S_Filter_AllPanels">Filter all panels (Ctrl+Shift+F)</sys:String>
+
+    <!-- ===================================================== sidebar -->
+
+    <sys:String x:Key="S_Sidebar_Bookmarks">BOOKMARKS</sys:String>
+    <sys:String x:Key="S_Sidebar_QuickAccess">QUICK ACCESS</sys:String>
+    <sys:String x:Key="S_Sidebar_Drives">DRIVES</sys:String>
+    <sys:String x:Key="S_Menu_RemoveBookmark">Remove bookmark</sys:String>
+
+    <sys:String x:Key="S_Place_Home">Home</sys:String>
+    <sys:String x:Key="S_Place_Desktop">Desktop</sys:String>
+    <sys:String x:Key="S_Place_Documents">Documents</sys:String>
+    <sys:String x:Key="S_Place_Downloads">Downloads</sys:String>
+    <sys:String x:Key="S_Place_Pictures">Pictures</sys:String>
+    <sys:String x:Key="S_Place_Music">Music</sys:String>
+    <sys:String x:Key="S_Place_Videos">Videos</sys:String>
+
+    <!-- ===================================================== panel -->
+
+    <sys:String x:Key="S_Tip_Back">Back (Alt+Left)</sys:String>
+    <sys:String x:Key="S_Tip_Forward">Forward (Alt+Right)</sys:String>
+    <sys:String x:Key="S_Tip_Up">Up (Backspace)</sys:String>
+    <sys:String x:Key="S_Tip_Refresh">Refresh (F5)</sys:String>
+    <sys:String x:Key="S_Tip_Zoom">Ctrl with + or - resizes this panel; Ctrl+0 puts it back to 100%</sys:String>
+    <sys:String x:Key="S_Tip_Thumbnails">Show previews</sys:String>
+    <sys:String x:Key="S_Tip_Hidden">Show hidden items</sys:String>
+    <sys:String x:Key="S_Tip_ClearFilter">Clear filter (Esc)</sys:String>
+    <sys:String x:Key="S_Filter_Panel">Filter</sys:String>
+    <sys:String x:Key="S_Tip_GroupBy">Group by: {0}</sys:String>
+    <sys:String x:Key="S_Tip_SortBy">Sort by: {0} ({1})</sys:String>
+    <sys:String x:Key="S_Tip_View">View: {0}</sys:String>
+
+    <sys:String x:Key="S_Sort_Ascending">Ascending</sys:String>
+    <sys:String x:Key="S_Sort_Descending">Descending</sys:String>
+
+    <sys:String x:Key="S_View_Details">Details</sys:String>
+    <sys:String x:Key="S_View_List">List</sys:String>
+    <sys:String x:Key="S_View_SmallIcons">Small icons</sys:String>
+    <sys:String x:Key="S_View_MediumIcons">Medium icons</sys:String>
+    <sys:String x:Key="S_View_LargeIcons">Large icons</sys:String>
+    <sys:String x:Key="S_View_ExtraLargeIcons">Extra large icons</sys:String>
+
+    <sys:String x:Key="S_Col_Name">Name</sys:String>
+    <sys:String x:Key="S_Col_Size">Size</sys:String>
+    <sys:String x:Key="S_Col_Type">Type</sys:String>
+    <sys:String x:Key="S_Col_DateModified">Date modified</sys:String>
+
+    <!-- ===================================================== file menu -->
+
+    <sys:String x:Key="S_Menu_Open">Open</sys:String>
+    <sys:String x:Key="S_Menu_OpenWith">Open with...</sys:String>
+    <sys:String x:Key="S_Menu_Cut">Cut</sys:String>
+    <sys:String x:Key="S_Menu_Copy">Copy</sys:String>
+    <sys:String x:Key="S_Menu_Paste">Paste</sys:String>
+    <sys:String x:Key="S_Menu_CopyToOther">Copy to other panel</sys:String>
+    <sys:String x:Key="S_Menu_MoveToOther">Move to other panel</sys:String>
+    <sys:String x:Key="S_Menu_Rename">Rename</sys:String>
+    <sys:String x:Key="S_Menu_Delete">Delete</sys:String>
+    <sys:String x:Key="S_Menu_NewFolder">New folder</sys:String>
+    <sys:String x:Key="S_Menu_OpenTerminal">Open in Terminal</sys:String>
+    <sys:String x:Key="S_Menu_Properties">Properties</sys:String>
+
+    <!--
+        Entries this app adds to the native shell menu. "&" marks the accelerator for a
+        Win32 menu, which is what these are; the fallback menus in XAML use "_" and are
+        written without one.
+    -->
+    <sys:String x:Key="S_Shell_OpenInNewTab">Open in new &amp;tab</sys:String>
+    <sys:String x:Key="S_Shell_OpenInOtherPanel">Open in &amp;other panel</sys:String>
+    <sys:String x:Key="S_Shell_CopyToOtherPanel">Cop&amp;y to other panel</sys:String>
+    <sys:String x:Key="S_Shell_MoveToOtherPanel">Mo&amp;ve to other panel</sys:String>
+    <sys:String x:Key="S_Shell_View">&amp;View</sys:String>
+    <sys:String x:Key="S_Shell_SortBy">&amp;Sort by</sys:String>
+    <sys:String x:Key="S_Shell_GroupBy">&amp;Group by</sys:String>
+    <sys:String x:Key="S_Shell_Paste">&amp;Paste</sys:String>
+    <sys:String x:Key="S_Shell_Refresh">Re&amp;fresh</sys:String>
+
+    <!-- ===================================================== tabs -->
+
+    <sys:String x:Key="S_Tab_Duplicate">Duplicate tab</sys:String>
+    <sys:String x:Key="S_Tab_Pin">Pin tab</sys:String>
+    <sys:String x:Key="S_Tab_CloseUnpinned">Close unpinned tabs</sys:String>
+    <sys:String x:Key="S_Tab_Colour">Tab colour</sys:String>
+    <sys:String x:Key="S_Tab_CopyPath">Copy path</sys:String>
+    <sys:String x:Key="S_Tip_CloseTab">Close tab (Ctrl+W)</sys:String>
+    <sys:String x:Key="S_Tip_NewTab">New tab (Ctrl+T)</sys:String>
+    <sys:String x:Key="S_Tip_AllTabs">All tabs in this panel</sys:String>
+    <sys:String x:Key="S_Tip_TransferTarget">The other panel: copying and moving from the active panel lands here</sys:String>
+
+    <sys:String x:Key="S_Color_None">None</sys:String>
+    <sys:String x:Key="S_Color_Red">Red</sys:String>
+    <sys:String x:Key="S_Color_Orange">Orange</sys:String>
+    <sys:String x:Key="S_Color_Yellow">Yellow</sys:String>
+    <sys:String x:Key="S_Color_Green">Green</sys:String>
+    <sys:String x:Key="S_Color_Blue">Blue</sys:String>
+    <sys:String x:Key="S_Color_Purple">Purple</sys:String>
+    <sys:String x:Key="S_Color_Grey">Grey</sys:String>
+
+    <!-- ===================================================== layouts -->
+
+    <sys:String x:Key="S_Layout_Single">One panel</sys:String>
+    <sys:String x:Key="S_Layout_Columns2">Two panels, side by side</sys:String>
+    <sys:String x:Key="S_Layout_Rows2">Two panels, stacked</sys:String>
+    <sys:String x:Key="S_Layout_Columns3">Three panels, side by side</sys:String>
+    <sys:String x:Key="S_Layout_MainLeft3">Three panels, large left</sys:String>
+    <sys:String x:Key="S_Layout_MainRight3">Three panels, large right</sys:String>
+    <sys:String x:Key="S_Layout_Grid4">Four panels (2 &#215; 2)</sys:String>
+
+    <!-- ===================================================== grouping -->
+
+    <sys:String x:Key="S_Group_None">None</sys:String>
+    <sys:String x:Key="S_Group_Name">Name</sys:String>
+    <sys:String x:Key="S_Group_Size">Size</sys:String>
+    <sys:String x:Key="S_Group_Type">Type</sys:String>
+    <sys:String x:Key="S_Group_DateModified">Date modified</sys:String>
+    <sys:String x:Key="S_Group_DateCreated">Date created</sys:String>
+
+    <sys:String x:Key="S_Group_Digits">0 - 9</sys:String>
+    <sys:String x:Key="S_Group_Other">Other</sys:String>
+    <sys:String x:Key="S_Group_Folders">Folders</sys:String>
+    <sys:String x:Key="S_Group_Empty">Empty</sys:String>
+    <sys:String x:Key="S_Group_Tiny">Tiny (up to 10 KB)</sys:String>
+    <sys:String x:Key="S_Group_Small">Small (10 - 100 KB)</sys:String>
+    <sys:String x:Key="S_Group_Medium">Medium (100 KB - 1 MB)</sys:String>
+    <sys:String x:Key="S_Group_Large">Large (1 - 16 MB)</sys:String>
+    <sys:String x:Key="S_Group_Huge">Huge (16 - 128 MB)</sys:String>
+    <sys:String x:Key="S_Group_Gigantic">Gigantic (over 128 MB)</sys:String>
+    <sys:String x:Key="S_Group_Later">Later</sys:String>
+    <sys:String x:Key="S_Group_Today">Today</sys:String>
+    <sys:String x:Key="S_Group_Yesterday">Yesterday</sys:String>
+    <sys:String x:Key="S_Group_ThisWeek">Earlier this week</sys:String>
+    <sys:String x:Key="S_Group_LastWeek">Last week</sys:String>
+    <sys:String x:Key="S_Group_ThisMonth">Earlier this month</sys:String>
+    <sys:String x:Key="S_Group_ThisYear">Earlier this year</sys:String>
+    <sys:String x:Key="S_Group_LongAgo">A long time ago</sys:String>
+
+    <!-- ===================================================== status bar -->
+
+    <sys:String x:Key="S_Status_Empty">Empty folder</sys:String>
+    <sys:String x:Key="S_Status_Filtered">{0} of {1} shown</sys:String>
+    <sys:String x:Key="S_Status_FoldersFiles">{0} folders, {1} files</sys:String>
+    <sys:String x:Key="S_Status_Folders">{0} folders</sys:String>
+    <sys:String x:Key="S_Status_Files">{0} files</sys:String>
+    <sys:String x:Key="S_Status_Selected">{0} selected</sys:String>
+
+    <!-- ===================================================== quick look -->
+
+    <sys:String x:Key="S_QuickLook_Title">Quick Preview</sys:String>
+    <sys:String x:Key="S_QuickLook_Open">Open with the default app</sys:String>
+    <sys:String x:Key="S_QuickLook_Close">Close (Space or Esc)</sys:String>
+    <sys:String x:Key="S_QuickLook_Loading">Loading preview...</sys:String>
+    <sys:String x:Key="S_QuickLook_Play">Play (Enter)</sys:String>
+    <sys:String x:Key="S_QuickLook_Pause">Pause (Enter)</sys:String>
+    <sys:String x:Key="S_QuickLook_Mute">Mute</sys:String>
+    <sys:String x:Key="S_QuickLook_Unmute">Unmute</sys:String>
+    <sys:String x:Key="S_QuickLook_NoPlayback">This file cannot be played here (no codec for it in Windows): {0}</sys:String>
+    <sys:String x:Key="S_QuickLook_Extract">Extract</sys:String>
+    <sys:String x:Key="S_QuickLook_Outline">Contents</sys:String>
+    <sys:String x:Key="S_QuickLook_ToggleOutline">Show or hide the contents</sys:String>
+    <sys:String x:Key="S_Archive_ExtractInto">Extract into the {0} folder</sys:String>
+    <sys:String x:Key="S_Archive_ExtractHere">Extract into this folder</sys:String>
+    <sys:String x:Key="S_Archive_Summary">{0} files, {1} folders  ·  {2} unpacked</sys:String>
+    <sys:String x:Key="S_Archive_Empty">This archive is empty.</sys:String>
+    <sys:String x:Key="S_Archive_Truncated">the first {0} items</sys:String>
+
+    <sys:String x:Key="S_Sheet_Summary">Range {0}</sys:String>
+    <sys:String x:Key="S_Sheet_Empty">This sheet is empty.</sys:String>
+    <sys:String x:Key="S_Sheet_TruncatedRows">the first {0} rows</sys:String>
+    <sys:String x:Key="S_Sheet_TruncatedColumns">the first {0} columns</sys:String>
+    <sys:String x:Key="S_Sheet_MoreSheets">the first {0} sheets</sys:String>
+    <sys:String x:Key="S_Archive_NothingToExtract">There is nothing in this archive to extract.</sys:String>
+
+    <!-- ===================================================== settings window -->
+
+    <sys:String x:Key="S_Settings_Title">ahnDir settings</sys:String>
+    <sys:String x:Key="S_Settings_General">General</sys:String>
+    <sys:String x:Key="S_Settings_View">View</sys:String>
+    <sys:String x:Key="S_Settings_Shortcuts">Keyboard shortcuts</sys:String>
+    <sys:String x:Key="S_Settings_StoredIn">Kept in {0}</sys:String>
+
+    <sys:String x:Key="S_Settings_Language">Language</sys:String>
+    <sys:String x:Key="S_Settings_LanguageHint">Applies the moment you choose it. Folder names, file types, drive labels and the right-click menu come from Windows, so those stay in the language Windows is set to.</sys:String>
+    <sys:String x:Key="S_Lang_System">Match Windows</sys:String>
+    <sys:String x:Key="S_Lang_English">English</sys:String>
+    <sys:String x:Key="S_Lang_Korean">&#54620;&#44397;&#50612;</sys:String>
+
+    <sys:String x:Key="S_Settings_PanelLayout">Panel layout</sys:String>
+    <sys:String x:Key="S_Settings_LayoutHint">Each panel keeps its own tabs. Copy to and move to work between the panel you are in and the one you were in before it.</sys:String>
+    <sys:String x:Key="S_Settings_Window">Window</sys:String>
+    <sys:String x:Key="S_Settings_ShowSidebar">Show the sidebar</sys:String>
+    <sys:String x:Key="S_Settings_SidebarHint">Bookmarks, quick access and the drive list. The toolbar button toggles it too.</sys:String>
+
+    <sys:String x:Key="S_Settings_Rows">Rows</sys:String>
+    <sys:String x:Key="S_Settings_Previews">Show a preview of the file instead of its icon</sys:String>
+    <sys:String x:Key="S_Settings_PreviewsHint">Off by default, and the one setting here that costs something: a preview is a shell call per file, where an icon is one call per file type for the whole folder. Leave it off on network drives and folders of thousands of images.</sys:String>
+    <sys:String x:Key="S_Settings_HiddenFiles">Show hidden and system files</sys:String>
+    <sys:String x:Key="S_Settings_HiddenHint">Reloads every open folder, since hidden items are left out while a folder is being read rather than filtered afterwards.</sys:String>
+    <sys:String x:Key="S_Settings_QuickLook">Quick Preview</sys:String>
+    <sys:String x:Key="S_Settings_Autoplay">Play videos and music as soon as they are shown</sys:String>
+    <sys:String x:Key="S_Settings_AutoplayHint">Turn off to have them wait for a click or Enter, which suits paging through a folder of songs with the arrow keys.</sys:String>
+    <sys:String x:Key="S_Settings_ExcelPreview">Ask Excel to preview spreadsheets, where it is installed</sys:String>
+    <sys:String x:Key="S_Settings_ExcelPreviewHint">Excel's preview is the richer one -- the formatting, merged cells and charts -- but it takes a couple of seconds to start, and the wheel scrolls it only once a click inside the preview has given it the keyboard focus. Off, a spreadsheet is read here instead: values only, on screen at once.</sys:String>
+    <sys:String x:Key="S_Settings_Grouping">Grouping</sys:String>
+    <sys:String x:Key="S_Settings_GroupingHint">Grouping is chosen per folder, from the Group by button in a panel's toolbar: by name, type, size or date, the same buckets File Explorer uses. A folder you grouped opens grouped again, in any panel and after a restart. Choosing None forgets it. The last 200 folders you chose for are kept, which is about 40 KB.</sys:String>
+    <sys:String x:Key="S_Settings_ContextMenu">Context menu</sys:String>
+    <sys:String x:Key="S_Settings_ContextMenuView">Show View in folder right-click menu</sys:String>
+    <sys:String x:Key="S_Settings_ContextMenuSort">Show Sort by in folder right-click menu</sys:String>
+    <sys:String x:Key="S_Settings_ContextMenuGroup">Show Group by in folder right-click menu</sys:String>
+    <sys:String x:Key="S_Settings_ContextMenuHint">Adds View, Sort by and Group by submenus to the folder background right-click menu, matching File Explorer.</sys:String>
+
+    <sys:String x:Key="S_Settings_FunctionKeys">Function keys</sys:String>
+    <sys:String x:Key="S_Settings_KeysWindows">File Explorer</sys:String>
+    <sys:String x:Key="S_Settings_KeysWindowsHint">F5 refreshes, F6 moves to the next panel.</sys:String>
+    <sys:String x:Key="S_Settings_KeysCommander">Commander</sys:String>
+    <sys:String x:Key="S_Settings_KeysCommanderHint">The Total Commander keys: F5 copies to the other panel, F6 moves, F7 makes a folder, F8 deletes, Tab switches panel and Ctrl+R refreshes.</sys:String>
+    <sys:String x:Key="S_Settings_ChosenShortcuts">Shortcuts you choose</sys:String>
+    <sys:String x:Key="S_Settings_ChosenHint">Click Change and press a key combination, or Clear to turn a shortcut off. Copy and move go from the active panel to the other one, as the toolbar buttons do; the terminal opens Windows Terminal (or PowerShell) in the active panel's folder.</sys:String>
+    <sys:String x:Key="S_Settings_ShortcutRecord">Press a shortcut...</sys:String>
+    <sys:String x:Key="S_Settings_ShortcutChange">Change</sys:String>
+    <sys:String x:Key="S_Settings_ShortcutClear">Clear</sys:String>
+    <sys:String x:Key="S_Settings_ShortcutNone">None</sys:String>
+    <sys:String x:Key="S_Settings_ShortcutTaken">{0} is already used by: {1}</sys:String>
+    <sys:String x:Key="S_Settings_EveryShortcut">Every shortcut</sys:String>
+
+    <!-- ===================================================== shortcut list -->
+
+    <sys:String x:Key="S_Keys_Section_Function">Function keys</sys:String>
+    <sys:String x:Key="S_Keys_Section_Navigation">Navigation</sys:String>
+    <sys:String x:Key="S_Keys_Section_Files">Files</sys:String>
+    <sys:String x:Key="S_Keys_Section_Tabs">Tabs and panels</sys:String>
+    <sys:String x:Key="S_Keys_Section_Finding">Finding things</sys:String>
+
+    <sys:String x:Key="S_Act_Refresh">Refresh the listing</sys:String>
+    <sys:String x:Key="S_Act_SwitchPanel">Switch to the other panel</sys:String>
+    <sys:String x:Key="S_Act_CopyOther">Copy the selection to the other panel</sys:String>
+    <sys:String x:Key="S_Act_MoveOther">Move the selection to the other panel</sys:String>
+    <sys:String x:Key="S_Act_NewFolder">New folder</sys:String>
+    <sys:String x:Key="S_Act_Delete">Delete to the Recycle Bin</sys:String>
+    <sys:String x:Key="S_Act_DeletePermanently">Delete permanently</sys:String>
+    <sys:String x:Key="S_Act_Rename">Rename</sys:String>
+    <sys:String x:Key="S_Act_Open">Open the selected item</sys:String>
+    <sys:String x:Key="S_Act_Up">Up one level</sys:String>
+    <sys:String x:Key="S_Act_Back">Back</sys:String>
+    <sys:String x:Key="S_Act_Forward">Forward</sys:String>
+    <sys:String x:Key="S_Act_EditPath">Edit the path</sys:String>
+    <sys:String x:Key="S_Act_QuickLook">Quick Preview</sys:String>
+    <sys:String x:Key="S_Act_Properties">Properties</sys:String>
+    <sys:String x:Key="S_Act_Copy">Copy</sys:String>
+    <sys:String x:Key="S_Act_CopyPath">Copy the path (in quotes, as File Explorer does)</sys:String>
+    <sys:String x:Key="S_Act_Cut">Cut</sys:String>
+    <sys:String x:Key="S_Act_Paste">Paste</sys:String>
+    <sys:String x:Key="S_Act_SelectAll">Select everything</sys:String>
+    <sys:String x:Key="S_Act_Duplicate">Duplicate as</sys:String>
+    <sys:String x:Key="S_Act_NewTab">New tab</sys:String>
+    <sys:String x:Key="S_Act_CloseTab">Close the tab</sys:String>
+    <sys:String x:Key="S_Act_NextTab">Next tab</sys:String>
+    <sys:String x:Key="S_Act_PrevTab">Previous tab</sys:String>
+    <sys:String x:Key="S_Act_ChangeView">Change the view</sys:String>
+    <sys:String x:Key="S_Act_GoToTab">Go to that tab</sys:String>
+    <sys:String x:Key="S_Act_OpenInOther">Open the folder in the other panel</sys:String>
+    <sys:String x:Key="S_Act_FilterPanel">Filter this panel</sys:String>
+    <sys:String x:Key="S_Act_FilterAll">Filter every panel</sys:String>
+    <sys:String x:Key="S_Act_ClearFilter">Clear the filter, or cancel a rename</sys:String>
+    <sys:String x:Key="S_Act_Bookmark">Bookmark this folder</sys:String>
+    <sys:String x:Key="S_Act_OpenTerminal">Open terminal here</sys:String>
+    <sys:String x:Key="S_Act_ZoomIn">Make the rows bigger</sys:String>
+    <sys:String x:Key="S_Act_ZoomOut">Make the rows smaller</sys:String>
+    <sys:String x:Key="S_Act_ZoomReset">Rows back to 100%</sys:String>
+    <sys:String x:Key="S_Act_OperationHistory">Open operation history</sys:String>
+
+    <!-- ===================================================== operation history -->
+
+    <sys:String x:Key="S_History_Title">Operation history</sys:String>
+    <sys:String x:Key="S_History_Filter_All">All actions</sys:String>
+    <sys:String x:Key="S_History_SearchPlaceholder">Filter by name or path</sys:String>
+    <sys:String x:Key="S_History_OpenFolder">Open folder</sys:String>
+    <sys:String x:Key="S_History_Copy">Copy detail</sys:String>
+    <sys:String x:Key="S_History_Clear">Clear</sys:String>
+    <sys:String x:Key="S_History_Col_Time">Time</sys:String>
+    <sys:String x:Key="S_History_Col_Action">Action</sys:String>
+    <sys:String x:Key="S_History_Col_Item">Item</sys:String>
+    <sys:String x:Key="S_History_Col_Path">From / To</sys:String>
+    <sys:String x:Key="S_History_Empty">No file operations recorded yet</sys:String>
+    <sys:String x:Key="S_History_Kind_Copy">Copy</sys:String>
+    <sys:String x:Key="S_History_Kind_Move">Move</sys:String>
+    <sys:String x:Key="S_History_Kind_Delete">Delete</sys:String>
+    <sys:String x:Key="S_History_Kind_DeletePerm">Permanent delete</sys:String>
+    <sys:String x:Key="S_History_Kind_Rename">Rename</sys:String>
+    <sys:String x:Key="S_History_Kind_NewFolder">New folder</sys:String>
+    <sys:String x:Key="S_History_Status_Aborted">Cancelled</sys:String>
+    <sys:String x:Key="S_History_Status_Failed">Failed</sys:String>
+    <sys:String x:Key="S_History_MoreItems">{0} (+{1} more)</sys:String>
+    <sys:String x:Key="S_History_Detail_From">From</sys:String>
+    <sys:String x:Key="S_History_Detail_To">To</sys:String>
+    <sys:String x:Key="S_History_Detail_Error">Error</sys:String>
+
+    <!-- Search window -->
+    <sys:String x:Key="S_Tip_Search">Search all drives with Everything</sys:String>
+    <sys:String x:Key="S_Act_Search">Search files and folders (Everything)</sys:String>
+    <sys:String x:Key="S_Search_Title">Search</sys:String>
+    <sys:String x:Key="S_Search_Placeholder">Part of a name, or ext:pdf, path:projects, folder:, size:&gt;10mb, dm:thisweek ...</sys:String>
+    <sys:String x:Key="S_Search_Col_Folder">Folder</sys:String>
+    <sys:String x:Key="S_Search_ShowInPanel">Show in panel</sys:String>
+    <sys:String x:Key="S_Search_Open">Open</sys:String>
+    <sys:String x:Key="S_Search_KeysHint">Enter opens  ·  Ctrl+Enter shows it in the panel  ·  Ctrl+P pins  ·  Ctrl+B saves</sys:String>
+    <sys:String x:Key="S_Search_Searching">Searching...</sys:String>
+    <sys:String x:Key="S_Search_StatusEverything">{0} of {1}  ·  Everything  ·  {2} ms</sys:String>
+    <sys:String x:Key="S_Shell_ShowInPanel">&amp;Show in active panel</sys:String>
+    <sys:String x:Key="S_Shell_CopyPath">Copy &amp;path</sys:String>
+    <sys:String x:Key="S_Search_Prompt">Type to search every drive. Everything answers when it is running; otherwise ahnDir's own index does, with the same syntax (hover the ? for it).</sys:String>
+    <sys:String x:Key="S_Search_StatusIndex">{0} of {1}  ·  ahnDir index of {2} items  ·  {3} ms</sys:String>
+    <sys:String x:Key="S_Search_StatusIndexing">{0} of {1}  ·  ahnDir index of {2} items, being updated...  ·  {3} ms</sys:String>
+    <sys:String x:Key="S_Search_Failed">Search failed: {0}</sys:String>
+    <sys:String x:Key="S_Search_NoIndex">Everything is not running, and there is no index to search.</sys:String>
+    <sys:String x:Key="S_Search_Save">Save this search (Ctrl+B)</sys:String>
+    <sys:String x:Key="S_Search_Unsave">Remove from saved searches (Ctrl+B)</sys:String>
+    <sys:String x:Key="S_Search_SavedList">Saved searches</sys:String>
+    <sys:String x:Key="S_Search_NoSaved">No saved searches yet. The star (Ctrl+B) saves the search on screen under a name.</sys:String>
+    <sys:String x:Key="S_Menu_RemoveSavedSearch">Remove saved search</sys:String>
+    <sys:String x:Key="S_Search_SyntaxHelp">Works with or without Everything:&#10;  word word        both words in the name&#10;  a | b            either one&#10;  !word            not this&#10;  &quot;two words&quot;      a phrase with its space&#10;  *.pdf  report?   wildcards over the whole name&#10;  D:\Projects\ x    a term with \ matches the full path&#10;  path:src         in the full path&#10;  parent:C:\dir    directly in that folder&#10;  folder:  file:   only folders / only files (folder:2026)&#10;  ext:pdf;docx     by extension&#10;  size:&gt;10mb  size:1mb..5mb  size:huge&#10;  dm:today  dm:thisweek  dm:2026-11  dm:&gt;2026-01-01&#10;Everything alone adds regex:, content:, dupe: and the rest.</sys:String>
+    <sys:String x:Key="S_Search_SaveAs">Save this search under a name</sys:String>
+    <sys:String x:Key="S_Search_NameLabel">Name for this search</sys:String>
+    <sys:String x:Key="S_Search_RenameLabel">New name</sys:String>
+    <sys:String x:Key="S_Search_NameOk">Save</sys:String>
+    <sys:String x:Key="S_Search_RenameOk">Rename</sys:String>
+    <sys:String x:Key="S_Search_NameCancel">Cancel</sys:String>
+    <sys:String x:Key="S_Menu_RenameSavedSearch">Rename</sys:String>
+    <sys:String x:Key="S_Search_Pin">Pin this search, then search within its results (Ctrl+P)</sys:String>
+    <sys:String x:Key="S_Search_Unpin">Remove this pin</sys:String>
+    <sys:String x:Key="S_Search_PlaceholderPinned">Search within the pinned results...</sys:String>
+
+    <!-- Backup window -->
+    <sys:String x:Key="S_Tip_Backup">Back up a folder</sys:String>
+    <sys:String x:Key="S_Act_Backup">Open backup</sys:String>
+    <sys:String x:Key="S_Backup_Title">Backup</sys:String>
+    <sys:String x:Key="S_Backup_Profiles">Profiles</sys:String>
+    <sys:String x:Key="S_Backup_AddProfile">New profile</sys:String>
+    <sys:String x:Key="S_Backup_NoProfiles">No profiles yet. + makes one: a source folder and the folder its backups go in.</sys:String>
+    <sys:String x:Key="S_Backup_NoProfileSelected">No profile selected</sys:String>
+    <sys:String x:Key="S_Backup_NewProfileName">New profile</sys:String>
+    <sys:String x:Key="S_Backup_NameLabel">Name for this profile</sys:String>
+    <sys:String x:Key="S_Backup_RenameLabel">New name</sys:String>
+    <sys:String x:Key="S_Backup_Rename">Rename</sys:String>
+    <sys:String x:Key="S_Backup_Delete">Delete profile</sys:String>
+    <sys:String x:Key="S_Backup_Source">Source</sys:String>
+    <sys:String x:Key="S_Backup_Target">Back up into</sys:String>
+    <sys:String x:Key="S_Backup_FromPanel">Active panel</sys:String>
+    <sys:String x:Key="S_Backup_Browse">Browse...</sys:String>
+    <sys:String x:Key="S_Backup_Start">Start backup</sys:String>
+    <sys:String x:Key="S_Backup_Cancel">Cancel</sys:String>
+    <sys:String x:Key="S_Backup_CommentLabel">Comment (optional). Enter backs up, with or without one.</sys:String>
+    <sys:String x:Key="S_Backup_Confirm">Back up</sys:String>
+    <sys:String x:Key="S_Backup_PlanSummary">{0} files ({1}) into {2}  ·  +{3} added, −{4} deleted, ~{5} changed since {6}</sys:String>
+    <sys:String x:Key="S_Backup_FirstBackup">nothing (first backup)</sys:String>
+    <sys:String x:Key="S_Backup_FirstBackupNote">First backup: all {0} files are new, so they are not listed here. The log lists them.</sys:String>
+    <sys:String x:Key="S_Backup_Scanning">Reading the source and the previous backup...</sys:String>
+    <sys:String x:Key="S_Backup_Copying0">Copying...</sys:String>
+    <sys:String x:Key="S_Backup_Copying">Copying {0} of {1} files  ·  {2} of {3}  ·  {4}</sys:String>
+    <sys:String x:Key="S_Backup_Done">Backed up into {0}: {1} files, {2}  ·  +{3} −{4} ~{5}  ·  {7} s</sys:String>
+    <sys:String x:Key="S_Backup_DoneErrors">Backed up into {0} with {6} error(s): {1} files, {2}  ·  see the log  ·  {7} s</sys:String>
+    <sys:String x:Key="S_Backup_Cancelled">Cancelled after {1} files ({2}). {0} is incomplete and is not used for comparing.</sys:String>
+    <sys:String x:Key="S_Backup_PlanCancelled">Cancelled. Nothing was copied.</sys:String>
+    <sys:String x:Key="S_Backup_Failed">Backup failed: {0}</sys:String>
+    <sys:String x:Key="S_Backup_BusyClose">A backup is running. Cancel it first; the log is written either way.</sys:String>
+    <sys:String x:Key="S_Backup_Err_NoSource">The source folder does not exist.</sys:String>
+    <sys:String x:Key="S_Backup_Err_NoTarget">Choose a folder to back up into.</sys:String>
+    <sys:String x:Key="S_Backup_Err_TargetInSource">The backup folder cannot be the source or inside it: each backup would copy the last one.</sys:String>
+    <sys:String x:Key="S_Backup_ChangesIdle">Changes</sys:String>
+    <sys:String x:Key="S_Backup_ChangesSince">Changes since {0}:  +{1}  −{2}  ~{3}</sys:String>
+    <sys:String x:Key="S_Backup_ChangesFirst">Changes: first backup into this folder</sys:String>
+    <sys:String x:Key="S_Backup_NoChanges">Nothing changed since the previous backup.</sys:String>
+    <sys:String x:Key="S_Backup_History">Earlier backups (double-click opens one in the panel)</sys:String>
+    <sys:String x:Key="S_Backup_NoHistory">No backups in this folder yet.</sys:String>
+    <sys:String x:Key="S_Backup_OpenFolder">Open backup folder</sys:String>
+    <sys:String x:Key="S_Backup_OpenLog">Open log</sys:String>
+    <sys:String x:Key="S_Backup_Kind_Added">Added</sys:String>
+    <sys:String x:Key="S_Backup_Kind_Deleted">Deleted</sys:String>
+    <sys:String x:Key="S_Backup_Kind_Changed">Changed</sys:String>
+    <sys:String x:Key="S_Backup_FolderItem">folder</sys:String>
+    <sys:String x:Key="S_Backup_Col_Kind">Change</sys:String>
+    <sys:String x:Key="S_Backup_Col_Path">Path</sys:String>
+    <sys:String x:Key="S_Backup_Col_Detail">Size, modified</sys:String>
+    <sys:String x:Key="S_Backup_Col_Folder">Folder</sys:String>
+    <sys:String x:Key="S_Backup_Col_Time">Started</sys:String>
+    <sys:String x:Key="S_Backup_Col_Counts">Added, deleted, changed</sys:String>
+    <sys:String x:Key="S_Backup_Col_Status">Result</sys:String>
+    <sys:String x:Key="S_Backup_Col_Comment">Comment</sys:String>
+    <sys:String x:Key="S_Backup_Status_Completed">Completed</sys:String>
+    <sys:String x:Key="S_Backup_Status_CompletedWithErrors">With errors</sys:String>
+    <sys:String x:Key="S_Backup_Status_Cancelled">Cancelled</sys:String>
+    <sys:String x:Key="S_BackupLog_Started">Started</sys:String>
+    <sys:String x:Key="S_BackupLog_Finished">Finished</sys:String>
+    <sys:String x:Key="S_BackupLog_Status">Result</sys:String>
+    <sys:String x:Key="S_BackupLog_Source">Source</sys:String>
+    <sys:String x:Key="S_BackupLog_Destination">Backed up to</sys:String>
+    <sys:String x:Key="S_BackupLog_Comment">Comment</sys:String>
+    <sys:String x:Key="S_BackupLog_ComparedWith">Compared with</sys:String>
+    <sys:String x:Key="S_BackupLog_FirstBackup">(first backup)</sys:String>
+    <sys:String x:Key="S_BackupLog_Copied">Copied</sys:String>
+    <sys:String x:Key="S_BackupLog_CopiedValue">{0} of {1} files, {2}</sys:String>
+    <sys:String x:Key="S_BackupLog_Added">Added</sys:String>
+    <sys:String x:Key="S_BackupLog_Deleted">Deleted</sys:String>
+    <sys:String x:Key="S_BackupLog_Changed">Changed</sys:String>
+    <sys:String x:Key="S_BackupLog_Errors">Errors</sys:String>
+    <sys:String x:Key="S_BackupLog_Skipped">Skipped (links not followed, or unreadable)</sys:String>
+    <sys:String x:Key="S_Backup_ExcludeHeader">Leave out</sys:String>
+    <sys:String x:Key="S_Backup_ExcludeExtensions">Extensions</sys:String>
+    <sys:String x:Key="S_Backup_ExcludeExtensionsTip">Extensions to skip, separated by commas: tmp, bak, log. The dot and a leading * are optional.</sys:String>
+    <sys:String x:Key="S_Backup_ExcludeNames">File names</sys:String>
+    <sys:String x:Key="S_Backup_ExcludeNamesTip">File names to skip, separated by commas. * and ? are allowed: Thumbs.db, ~$*, *.part. A name, never a path.</sys:String>
+    <sys:String x:Key="S_Backup_ExcludeFolders">Folder names</sys:String>
+    <sys:String x:Key="S_Backup_ExcludeFoldersTip">Folder names to skip, separated by commas. * and ? are allowed: node_modules, .git, obj. The whole folder is left out, with everything in it.</sys:String>
+    <sys:String x:Key="S_BackupLog_Excluded">Left out</sys:String>
+    <sys:String x:Key="S_BackupLog_StatusCompleted">Completed</sys:String>
+    <sys:String x:Key="S_BackupLog_StatusCompletedWithErrors">Completed with errors</sys:String>
+    <sys:String x:Key="S_BackupLog_StatusCancelled">Cancelled (incomplete)</sys:String>
+    <sys:String x:Key="S_Error_Clipboard">Could not write to the clipboard.</sys:String>
+    <sys:String x:Key="S_Error_PathNotFound">Path not found:</sys:String>
+    <sys:String x:Key="S_Network_Connect">Connect with another account...</sys:String>
+    <sys:String x:Key="S_Network_ConnectTip">Enter a user name and password for this share in the Windows dialog</sys:String>
+    <sys:String x:Key="S_Tip_MapNetworkDrive">Map network drive</sys:String>
+    <sys:String x:Key="S_Menu_DisconnectDrive">&amp;Disconnect</sys:String>
+
+    <!-- Recycle Bin -->
+    <sys:String x:Key="S_RecycleBin">Recycle Bin</sys:String>
+    <sys:String x:Key="S_RecycleBin_Summary">{0} items, {1}</sys:String>
+    <sys:String x:Key="S_RecycleBin_Empty">Empty</sys:String>
+    <sys:String x:Key="S_RecycleBin_Off">Off</sys:String>
+    <sys:String x:Key="S_RecycleBin_Tip">Open the Recycle Bin in File Explorer, where items can be restored</sys:String>
+    <sys:String x:Key="S_Menu_OpenRecycleBin">Open in File Explorer</sys:String>
+    <sys:String x:Key="S_Menu_EmptyRecycleBin">Empty Recycle Bin</sys:String>
+    <sys:String x:Key="S_Settings_ShowRecycleBin">Show the Recycle Bin in quick access</sys:String>
+    <sys:String x:Key="S_Settings_RecycleBinHint">With how much is in it. A click opens it in File Explorer; the right-click menu empties it.</sys:String>
+
+    <!-- Operation toasts -->
+    <sys:String x:Key="S_Toast_Starting">Starting...</sys:String>
+    <sys:String x:Key="S_Toast_Copying">Copying</sys:String>
+    <sys:String x:Key="S_Toast_Moving">Moving</sys:String>
+    <sys:String x:Key="S_Toast_Deleting">Deleting</sys:String>
+    <sys:String x:Key="S_Toast_Copied">Copied</sys:String>
+    <sys:String x:Key="S_Toast_Moved">Moved</sys:String>
+    <sys:String x:Key="S_Toast_Deleted">Deleted</sys:String>
+    <sys:String x:Key="S_Toast_Aborted">{0} cancelled</sys:String>
+    <sys:String x:Key="S_Toast_Failed">{0} failed</sys:String>
+    <sys:String x:Key="S_Toast_AbortedDetail">Stopped before the end; part of it may be done.</sys:String>
+    <sys:String x:Key="S_Toast_To">To {0}</sys:String>
+    <sys:String x:Key="S_Toast_ToRecycleBin">To the Recycle Bin</sys:String>
+    <sys:String x:Key="S_Toast_Permanently">Permanently</sys:String>
+    <sys:String x:Key="S_Toast_ItemsDone">{0} item(s)</sys:String>
+    <sys:String x:Key="S_Toast_OpenHistory">Click for the operation history</sys:String>
+    <sys:String x:Key="S_Toast_Close">Close</sys:String>
+
+    <!-- Batch rename -->
+    <sys:String x:Key="S_Shell_BatchRename">&amp;Batch rename...</sys:String>
+    <sys:String x:Key="S_Menu_BatchRename">Batch rename...</sys:String>
+    <sys:String x:Key="S_Act_BatchRename">Batch rename the selection</sys:String>
+    <sys:String x:Key="S_Rename_Title">Batch rename - {0} item(s)</sys:String>
+    <sys:String x:Key="S_Rename_Find">Find</sys:String>
+    <sys:String x:Key="S_Rename_Replace">Replace with</sys:String>
+    <sys:String x:Key="S_Rename_Regex">Regular expression</sys:String>
+    <sys:String x:Key="S_Rename_MatchCase">Match case</sys:String>
+    <sys:String x:Key="S_Rename_Extension">Include the extension</sys:String>
+    <sys:String x:Key="S_Rename_Start">Numbers from</sys:String>
+    <sys:String x:Key="S_Rename_Hint">{n} or {n:000} is the item's number  ·  with a regular expression, $1 and ${name} are its groups  ·  leave Find empty to replace the whole name (photo_{n:000})  ·  the extension is kept unless included</sys:String>
+    <sys:String x:Key="S_Rename_RegexError">Pattern error: {0}</sys:String>
+    <sys:String x:Key="S_Rename_Col_Old">Current name</sys:String>
+    <sys:String x:Key="S_Rename_Col_New">New name</sys:String>
+    <sys:String x:Key="S_Rename_Col_Status">Status</sys:String>
+    <sys:String x:Key="S_Rename_Status_Unchanged">No change</sys:String>
+    <sys:String x:Key="S_Rename_Status_Ready">Will rename</sys:String>
+    <sys:String x:Key="S_Rename_Status_Invalid">Invalid name</sys:String>
+    <sys:String x:Key="S_Rename_Status_Duplicate">Same name twice</sys:String>
+    <sys:String x:Key="S_Rename_Status_Exists">Name taken</sys:String>
+    <sys:String x:Key="S_Rename_Summary">{0} to rename  ·  {1} unchanged  ·  {2} problem(s)</sys:String>
+    <sys:String x:Key="S_Rename_Run">Rename</sys:String>
+    <sys:String x:Key="S_Rename_Cancel">Cancel</sys:String>
+    <sys:String x:Key="S_Rename_Working">Renaming...</sys:String>
+    <sys:String x:Key="S_Rename_Failed">Rename failed: {0}</sys:String>
+    <sys:String x:Key="S_Toast_Renaming">Renaming</sys:String>
+    <sys:String x:Key="S_Toast_Renamed">Renamed</sys:String>
+    <sys:String x:Key="S_Toast_InFolder">In {0}</sys:String>
+
+    <!-- Profiles -->
+    <sys:String x:Key="S_Tip_Profile">Profiles: another opens in a window of its own</sys:String>
+    <sys:String x:Key="S_Profile_Default">Default</sys:String>
+    <sys:String x:Key="S_Profile_SaveAsNew">Save this window as a new profile...</sys:String>
+    <sys:String x:Key="S_Profile_Rename">Rename this profile...</sys:String>
+    <sys:String x:Key="S_Profile_Delete">Delete a profile</sys:String>
+    <sys:String x:Key="S_Profile_NoOthers">No other profiles</sys:String>
+    <sys:String x:Key="S_Profile_NewTitle">New profile</sys:String>
+    <sys:String x:Key="S_Profile_RenameTitle">Rename profile</sys:String>
+    <sys:String x:Key="S_Profile_NameLabel">Profile name. It starts with this window as it is: tabs, layout, bookmarks, saved searches and settings.</sys:String>
+    <sys:String x:Key="S_Profile_NewDefaultName">Profile {0}</sys:String>
+    <sys:String x:Key="S_Profile_DeleteConfirm">Delete the profile "{0}"? Its folder goes to the Recycle Bin.</sys:String>
+    <sys:String x:Key="S_Profile_DeleteOpen">The profile "{0}" is open in another window. Close that window first.</sys:String>
+    <sys:String x:Key="S_Prompt_Ok">OK</sys:String>
+    <sys:String x:Key="S_Prompt_Cancel">Cancel</sys:String>
+
+</ResourceDictionary>

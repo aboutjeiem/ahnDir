@@ -1,0 +1,733 @@
+<UserControl x:Class="Explorer.App.Views.FilePanelView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sorting="clr-namespace:Explorer.Core.Sorting;assembly=Explorer.Core"
+             xmlns:views="clr-namespace:Explorer.App.Views"
+             xmlns:conv="clr-namespace:Explorer.App.Converters"
+             xmlns:imaging="clr-namespace:Explorer.App.Imaging"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             FontFamily="{StaticResource AppFontFamily}"
+             Focusable="False">
+
+    <UserControl.Resources>
+
+        <!-- =============================================== the five icon views
+
+             One template with the name under the icon (medium, large, extra large) and one
+             with the name beside it (small icons, List), both sized from the view's own
+             metrics rather than from six copies of the same markup. Each carries the
+             rename box as well as the label, exactly as the grid's Name cell does: F2 has
+             to work in every view, and a template without the box would simply swallow it.
+        -->
+        <DataTemplate x:Key="TileTemplate">
+            <Grid Margin="4,6,4,4">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0"
+                      HorizontalAlignment="Center"
+                      Width="{Binding DataContext.ViewMetrics.IconBox, RelativeSource={RelativeSource AncestorType=ListView}}"
+                      Height="{Binding DataContext.ViewMetrics.IconBox, RelativeSource={RelativeSource AncestorType=ListView}}">
+                    <TextBlock Text="{Binding Converter={StaticResource GlyphConverter}}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                               FontSize="{Binding DataContext.ViewMetrics.GlyphSize, RelativeSource={RelativeSource AncestorType=ListView}}"
+                               Visibility="{Binding Source, ElementName=TileIcon, Converter={StaticResource NullToVisibilityConverter}}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource GlyphStyle}">
+                                <Setter Property="Foreground" Value="{DynamicResource TextTertiaryBrush}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsDirectory}" Value="True">
+                                        <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <imaging:FileIcon x:Name="TileIcon"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center"
+                                      Entry="{Binding}"
+                                      PixelSize="{Binding DataContext.ViewMetrics.IconPixels, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                      MediaThumbnails="{Binding DataContext.ViewMetrics.PreviewsMedia, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                      ShowThumbnails="{Binding DataContext.ShowThumbnails, RelativeSource={RelativeSource AncestorType=ListView}}" />
+                </Grid>
+
+                <!-- Two lines at most, as in File Explorer: a long name is trimmed rather
+                     than allowed to push the tiles out of line. The inline rename TextBox is
+                     mounted into RenameHost on demand rather than kept in every tile. -->
+                <Grid x:Name="RenameHost" Grid.Row="1" Margin="0,4,0,0" VerticalAlignment="Top">
+                    <TextBlock x:Name="NameLabel"
+                               Text="{Binding Name}"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap"
+                               TextTrimming="CharacterEllipsis"
+                               MaxHeight="{Binding DataContext.ViewMetrics.LabelHeight, RelativeSource={RelativeSource AncestorType=ListView}}" />
+                </Grid>
+            </Grid>
+        </DataTemplate>
+
+        <!-- A Grid, not a horizontal StackPanel. A stack panel measures its children with
+             unlimited width, so TextTrimming has nothing to trim against: the name simply
+             ran past the end of the tile and was clipped by the row, with no ellipsis to
+             say that anything was missing. The star column gives it exactly the room that
+             is there. -->
+        <DataTemplate x:Key="TileRowTemplate">
+            <Grid Margin="6,0,8,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Column="0" Width="20" Height="20" Margin="0,0,8,0">
+                    <TextBlock Text="{Binding Converter={StaticResource GlyphConverter}}"
+                               Visibility="{Binding Source, ElementName=SmallIcon, Converter={StaticResource NullToVisibilityConverter}}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource GlyphStyle}">
+                                <Setter Property="Foreground" Value="{DynamicResource TextTertiaryBrush}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsDirectory}" Value="True">
+                                        <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <imaging:FileIcon x:Name="SmallIcon"
+                                      Width="16" Height="16"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center"
+                                      Entry="{Binding}"
+                                      PixelSize="{Binding DataContext.ViewMetrics.IconPixels, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                      ShowThumbnails="{Binding DataContext.ShowThumbnails, RelativeSource={RelativeSource AncestorType=ListView}}" />
+                </Grid>
+
+                <Grid x:Name="RenameHost" Grid.Column="1">
+                    <TextBlock x:Name="NameLabel"
+                               Text="{Binding Name}"
+                               VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis"
+                               ToolTip="{Binding Name}"
+                               ToolTipService.InitialShowDelay="700" />
+                </Grid>
+            </Grid>
+        </DataTemplate>
+
+        <!-- A group header in an icon view. The tile panel draws these itself, from the
+             sections the panel view model works out, so a grouped icon view still
+             realizes only what is on screen. Worded and spaced like the grid's own
+             header (FileGroupStyle), because they are the same thing to a reader. -->
+        <DataTemplate x:Key="TileGroupHeaderTemplate">
+            <Border Margin="4,10,4,3" Padding="4,0,0,4"
+                    VerticalAlignment="Bottom"
+                    BorderThickness="0,0,0,1"
+                    BorderBrush="{DynamicResource DividerStrokeBrush}"
+                    SnapsToDevicePixels="True">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{Binding Label}"
+                               FontFamily="{StaticResource AppFontFamily}"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <TextBlock Text="{Binding Count}"
+                               FontFamily="{StaticResource AppFontFamily}"
+                               FontSize="11.5"
+                               Margin="8,0,0,0"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextTertiaryBrush}" />
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+
+        <!-- The Details grid keeps the stock stack of rows. The icon views get the tile
+             panel, which realizes only the lines on screen; the List view is the same
+             panel filling columns instead of rows, so it scrolls sideways. -->
+        <ItemsPanelTemplate x:Key="RowsPanel">
+            <VirtualizingStackPanel />
+        </ItemsPanelTemplate>
+
+        <ItemsPanelTemplate x:Key="TilesPanel">
+            <views:VirtualizingTilePanel
+                Orientation="Horizontal"
+                StretchItemWidth="{Binding DataContext.ViewMetrics.StretchWidth, RelativeSource={RelativeSource AncestorType=ListView}}"
+                Sections="{Binding DataContext.Sections, RelativeSource={RelativeSource AncestorType=ListView}}"
+                HeaderTemplate="{StaticResource TileGroupHeaderTemplate}"
+                ItemWidth="{Binding DataContext.ViewMetrics.TileWidth, RelativeSource={RelativeSource AncestorType=ListView}}"
+                ItemHeight="{Binding DataContext.ViewMetrics.TileHeight, RelativeSource={RelativeSource AncestorType=ListView}}" />
+        </ItemsPanelTemplate>
+
+        <ItemsPanelTemplate x:Key="ColumnsPanel">
+            <views:VirtualizingTilePanel
+                Orientation="Vertical"
+                StretchItemWidth="{Binding DataContext.ViewMetrics.StretchWidth, RelativeSource={RelativeSource AncestorType=ListView}}"
+                ItemWidth="{Binding DataContext.ViewMetrics.TileWidth, RelativeSource={RelativeSource AncestorType=ListView}}"
+                ItemHeight="{Binding DataContext.ViewMetrics.TileHeight, RelativeSource={RelativeSource AncestorType=ListView}}" />
+        </ItemsPanelTemplate>
+
+    </UserControl.Resources>
+
+    <!--
+        The panel "card": a translucent layer over the window Mica, with a 1px stroke and
+        8px corners. When this panel is the active one the stroke picks up the accent
+        colour, which together with the row accent pill tells you where your keystrokes go.
+    -->
+    <!-- PreviewMouseLeftButtonDown on the card, so a press anywhere in this panel - the
+         toolbar, the status bar, the gap beside the list - makes it the active one. It
+         only marks the panel active and never moves focus, so the inline rename box and
+         the filter box keep whatever they had. -->
+    <Border x:Name="PanelCard"
+            PreviewMouseLeftButtonDown="PanelCard_PreviewMouseLeftButtonDown"
+            PreviewMouseWheel="PanelCard_PreviewMouseWheel"
+            CornerRadius="8"
+            SnapsToDevicePixels="True">
+        <!-- The thickness is the same in both states on purpose. Growing the border on
+             focus would reflow the whole list by a pixel every time the panel changes,
+             which reads as the content twitching. Only the colour and the fill change. -->
+        <Border.Style>
+            <Style TargetType="Border">
+                <Setter Property="BorderThickness" Value="2" />
+                <Setter Property="Background" Value="{DynamicResource LayerFillBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeBrush}" />
+                <Style.Triggers>
+                    <!-- The outline is the only thing that changes with focus. The fill
+                         stays identical in both states, so the two panels always read as
+                         the same surface and only the accent edge moves. -->
+                    <DataTrigger Binding="{Binding IsActive}" Value="True">
+                        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Style>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <!-- Fixed height so the busy bar appearing never shifts the list by 2px. -->
+                <RowDefinition Height="4" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- ================================================ address bar -->
+
+            <Grid Grid.Row="0" Height="40" Margin="4,2,4,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Style="{StaticResource ToolButtonStyle}"
+                            Content="&#xE72B;" ToolTip="{DynamicResource S_Tip_Back}"
+                            Command="{Binding GoBackCommand}" />
+                    <Button Style="{StaticResource ToolButtonStyle}"
+                            Content="&#xE72A;" ToolTip="{DynamicResource S_Tip_Forward}"
+                            Command="{Binding GoForwardCommand}" />
+                    <Button Style="{StaticResource ToolButtonStyle}"
+                            Content="&#xE74A;" ToolTip="{DynamicResource S_Tip_Up}"
+                            Command="{Binding GoUpCommand}" />
+                </StackPanel>
+
+                <!-- Breadcrumb chips, or a plain text box while the user types a path. -->
+                <Border Grid.Column="1"
+                        Margin="4,4,4,4"
+                        Background="{DynamicResource SolidSurfaceBrush}"
+                        BorderBrush="{DynamicResource CardStrokeBrush}"
+                        BorderThickness="1"
+                        CornerRadius="5"
+                        SnapsToDevicePixels="True">
+                    <!-- Clicking the empty part of the bar switches it into edit mode,
+                         like Explorer does; clicking a crumb goes to that folder. The bar
+                         sees every press first (Preview) and leaves presses on a crumb
+                         button alone. A transparent overlay used to do this from on top
+                         of the crumbs, which swallowed every click, so a crumb could never
+                         be used to jump to a parent folder. -->
+                    <Grid x:Name="AddressArea"
+                          Background="Transparent"
+                          PreviewMouseLeftButtonDown="AddressArea_PreviewMouseLeftButtonDown">
+                        <Grid.Style>
+                            <Style TargetType="Grid">
+                                <Setter Property="Cursor" Value="IBeam" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsEditingAddress}" Value="True">
+                                        <Setter Property="Cursor" Value="{x:Null}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Grid.Style>
+
+                        <ScrollViewer x:Name="BreadcrumbScroll"
+                                      HorizontalScrollBarVisibility="Hidden"
+                                      VerticalScrollBarVisibility="Disabled"
+                                      Visibility="{Binding IsEditingAddress, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=invert}">
+                            <ItemsControl ItemsSource="{Binding Breadcrumbs}"
+                                          VerticalAlignment="Center"
+                                          Margin="2,0">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Style="{StaticResource BreadcrumbButtonStyle}"
+                                                    Content="{Binding Label}"
+                                                    Command="{Binding DataContext.NavigateToCommand,
+                                                              RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                    CommandParameter="{Binding Path}" />
+                                            <TextBlock Text="&#xE76C;"
+                                                       Style="{StaticResource GlyphStyle}"
+                                                       FontSize="9"
+                                                       Margin="0,1,0,0"
+                                                       Foreground="{DynamicResource TextTertiaryBrush}"
+                                                       Visibility="{Binding IsLast, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=invert}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+
+                        <TextBox x:Name="AddressBox"
+                                 Style="{StaticResource AddressBoxStyle}"
+                                 Text="{Binding AddressText, UpdateSourceTrigger=PropertyChanged}"
+                                 Visibility="{Binding IsEditingAddress, Converter={StaticResource BoolToVisibilityConverter}}"
+                                 KeyDown="AddressBox_KeyDown"
+                                 LostKeyboardFocus="AddressBox_LostKeyboardFocus" />
+                    </Grid>
+                </Border>
+
+                <!--
+                    Quick filter over the rows already in memory. Narrows the current
+                    folder only; it is not a recursive search, which is phase 6.
+                -->
+                <Border Grid.Column="2"
+                        Width="152" Margin="0,4,4,4"
+                        Background="{DynamicResource SolidSurfaceBrush}"
+                        BorderBrush="{DynamicResource CardStrokeBrush}"
+                        BorderThickness="1"
+                        CornerRadius="5"
+                        SnapsToDevicePixels="True">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="0"
+                                   Text="&#xE721;"
+                                   Style="{StaticResource GlyphStyle}"
+                                   FontSize="12"
+                                   Margin="8,0,0,0"
+                                   Foreground="{DynamicResource TextTertiaryBrush}" />
+
+                        <Grid Grid.Column="1">
+                            <TextBlock Text="{DynamicResource S_Filter_Panel}"
+                                       Style="{StaticResource BodyTextStyle}"
+                                       Margin="7,0,0,0"
+                                       VerticalAlignment="Center"
+                                       IsHitTestVisible="False"
+                                       Foreground="{DynamicResource TextTertiaryBrush}"
+                                       Visibility="{Binding FilterText, Converter={StaticResource StringToVisibilityConverter}, ConverterParameter=invert}" />
+                            <TextBox x:Name="FilterBox"
+                                     Style="{StaticResource AddressBoxStyle}"
+                                     Text="{Binding FilterText, UpdateSourceTrigger=PropertyChanged}"
+                                     KeyDown="FilterBox_KeyDown" />
+                        </Grid>
+
+                        <Button Grid.Column="2"
+                                Style="{StaticResource ToolButtonStyle}"
+                                Width="24" Height="24" Margin="0,0,3,0"
+                                FontSize="11"
+                                Content="&#xE711;" ToolTip="{DynamicResource S_Tip_ClearFilter}"
+                                Command="{Binding ClearFilterCommand}"
+                                Visibility="{Binding HasFilter, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    </Grid>
+                </Border>
+
+                <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
+                    <!-- The View menu: Details, or one of the icon views, per tab. Built
+                         on click like Group by, so the tick is on the view that is on. -->
+                    <Button Content="&#xE8A9;"
+                            ToolTip="{Binding ViewToolTip}"
+                            Click="ViewButton_Click">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource ToolButtonStyle}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsDetailsView}" Value="False">
+                                        <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                    <!-- Sort by, essential in icon and List views where there are no column
+                         headers to click. -->
+                    <Button Content="&#xE8CB;"
+                            ToolTip="{Binding SortToolTip}"
+                            Click="SortButton_Click">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource ToolButtonStyle}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsCustomSort}" Value="True">
+                                        <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                    <!-- Group by, as in File Explorer. The menu is built on click rather
+                         than declared, so the tick sits on whatever is grouped right now. -->
+                    <Button Content="&#xE8FD;"
+                            ToolTip="{Binding GroupToolTip}"
+                            Click="GroupButton_Click">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource ToolButtonStyle}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsGrouped}" Value="True">
+                                        <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                    <Button Content="&#xE91B;" ToolTip="{DynamicResource S_Tip_Thumbnails}"
+                            Command="{Binding ToggleThumbnailsCommand}">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource ToolButtonStyle}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ShowThumbnails}" Value="True">
+                                        <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                    <Button Content="&#xE7B3;" ToolTip="{DynamicResource S_Tip_Hidden}"
+                            Command="{Binding ToggleHiddenCommand}">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource ToolButtonStyle}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ShowHidden}" Value="True">
+                                        <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                    <Button Style="{StaticResource ToolButtonStyle}"
+                            Content="&#xE72C;" ToolTip="{DynamicResource S_Tip_Refresh}"
+                            Command="{Binding RefreshCommand}" />
+                </StackPanel>
+            </Grid>
+
+            <!-- ================================================ delayed busy bar -->
+
+            <!--
+                Busy bar. Appears only when a scan outlives the view model delay, so it
+                never blinks on a fast folder change.
+
+                The 250 ms threshold lives in the view model, not in a storyboard
+                BeginTime here, so it stays testable and configurable.
+            -->
+            <Border Grid.Row="1" Height="2" Margin="8,2,8,0"
+                    HorizontalAlignment="Stretch"
+                    Background="{DynamicResource AccentBrush}"
+                    Opacity="0.9"
+                    CornerRadius="1"
+                    Visibility="{Binding IsBusyVisible, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+            <!-- ================================================ file list -->
+
+            <!--
+                Ctrl +/- scales the rows, and only the rows: the file names are what the
+                zoom is for, and the toolbar is not. Scaling the whole card instead was
+                tried first and took the breadcrumb with it: at 150% in a two-panel
+                window the path bar had no width left and disappeared, which is a bad
+                trade for larger text.
+
+                A LayoutTransform, so the list is measured at its new size: rows are
+                taller, the scrollbar knows how much there is, and the rubber band and the
+                drop targets land where they look like they should. Everything inside works
+                in this scaled space and agrees with itself.
+            -->
+            <Grid Grid.Row="2" Margin="4,4,4,0"
+                  LayoutTransform="{Binding DataContext.ZoomScale,
+                                    RelativeSource={RelativeSource AncestorType=views:PanelSlotView},
+                                    Converter={StaticResource ScaleTransformConverter}}">
+                <ListView x:Name="FileList"
+                          Style="{StaticResource FileListStyle}"
+                          ItemsSource="{Binding Entries}"
+                          SelectedItem="{Binding SelectedEntry, Mode=TwoWay}"
+                          AllowDrop="True"
+                          GotKeyboardFocus="FileList_GotKeyboardFocus"
+                          PreviewKeyDown="FileList_PreviewKeyDown"
+                          MouseDoubleClick="FileList_MouseDoubleClick"
+                          SelectionChanged="FileList_SelectionChanged"
+                          PreviewMouseLeftButtonDown="FileList_PreviewMouseLeftButtonDown"
+                          PreviewMouseMove="FileList_PreviewMouseMove"
+                          PreviewMouseLeftButtonUp="FileList_PreviewMouseLeftButtonUp"
+                          SizeChanged="FileList_SizeChanged"
+                          DragEnter="FileList_DragEnter"
+                          DragOver="FileList_DragOver"
+                          DragLeave="FileList_DragLeave"
+                          Drop="FileList_Drop"
+                          ContextMenuOpening="FileList_ContextMenuOpening"
+                          PreviewMouseUp="FileList_PreviewMouseUp">
+                    <ListView.ContextMenu>
+                        <!-- Fallback only. Right-click normally shows the native shell
+                             menu (FileList_ContextMenuOpening); this one appears when the
+                             shell cannot bind the path.
+                             A ContextMenu lives outside the visual tree, so its DataContext
+                             has to be pulled from the control it was opened on. -->
+                        <ContextMenu DataContext="{Binding PlacementTarget.DataContext,
+                                                   RelativeSource={RelativeSource Self}}">
+                            <MenuItem Header="{DynamicResource S_Menu_Open}" InputGestureText="Enter"
+                                      Command="{Binding OpenCommand}" />
+                            <MenuItem Header="{DynamicResource S_Menu_OpenWith}"
+                                      Command="{Binding OpenWithCommand}" />
+                            <Separator />
+                            <MenuItem Header="{DynamicResource S_Menu_Cut}" InputGestureText="Ctrl+X"
+                                      Command="{Binding CutCommand}" />
+                            <MenuItem Header="{DynamicResource S_Menu_Copy}" InputGestureText="Ctrl+C"
+                                      Command="{Binding CopyCommand}" />
+                            <MenuItem Header="{DynamicResource S_Menu_Paste}" InputGestureText="Ctrl+V"
+                                      Command="{Binding PasteCommand}" />
+                            <Separator />
+                            <MenuItem Header="{DynamicResource S_Menu_CopyToOther}"
+                                      Command="{Binding CopyToOtherPanelCommand}" />
+                            <MenuItem Header="{DynamicResource S_Menu_MoveToOther}"
+                                      Command="{Binding MoveToOtherPanelCommand}" />
+                            <Separator />
+                            <MenuItem Header="{DynamicResource S_Menu_Rename}" InputGestureText="F2"
+                                      Command="{Binding BeginRenameCommand}" />
+                            <MenuItem Header="{DynamicResource S_Menu_BatchRename}" InputGestureText="Ctrl+M"
+                                      Command="{Binding BatchRenameCommand}" />
+                            <MenuItem Header="{DynamicResource S_Menu_Delete}" InputGestureText="Del"
+                                      Command="{Binding DeleteCommand}" />
+                            <Separator />
+                            <MenuItem Header="{DynamicResource S_Menu_NewFolder}" InputGestureText="Ctrl+Shift+N"
+                                      Command="{Binding NewFolderCommand}" />
+                            <MenuItem Header="{DynamicResource S_Menu_OpenTerminal}"
+                                      Command="{Binding OpenTerminalCommand}" />
+                            <Separator />
+                            <MenuItem Header="{DynamicResource S_Menu_Properties}" InputGestureText="Alt+Enter"
+                                      Command="{Binding PropertiesCommand}" />
+                        </ContextMenu>
+                    </ListView.ContextMenu>
+
+                    <!-- Group headers. Present whether or not the panel is grouped: with
+                         no grouping the view produces no groups, so this costs nothing. -->
+                    <ListView.GroupStyle>
+                        <GroupStyle ContainerStyle="{StaticResource FileGroupStyle}" />
+                    </ListView.GroupStyle>
+
+                    <ListView.View>
+                        <GridView AllowsColumnReorder="False"
+                                  ColumnHeaderContainerStyle="{StaticResource ColumnHeaderStyle}">
+
+                            <!-- Name absorbs whatever the other columns leave over, since
+                                 GridView has no star sizing. That is done in code rather
+                                 than by binding Width: dragging a header writes the width
+                                 as a local value, which would silently replace a binding
+                                 and leave the column stuck. See UpdateNameColumnWidth. -->
+                            <GridViewColumn x:Name="NameColumn" Header="{DynamicResource S_Col_Name}" Width="320">
+                                <GridViewColumn.HeaderContainerStyle>
+                                    <Style TargetType="GridViewColumnHeader" BasedOn="{StaticResource ColumnHeaderStyle}">
+                                        <Setter Property="Tag" Value="Name" />
+                                        <Setter Property="Command" Value="{Binding SortByCommand}" />
+                                        <Setter Property="CommandParameter" Value="{x:Static sorting:SortKey.Name}" />
+                                    </Style>
+                                </GridViewColumn.HeaderContainerStyle>
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="4,0,6,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <!--
+                                                Two layers, one slot. The font glyph is free
+                                                and paints on the first frame; the FileIcon
+                                                sits on top and stays transparent until its
+                                                shell icon or thumbnail arrives from a
+                                                worker, at which point the glyph hides.
+                                                Rows therefore never render blank and never
+                                                block on I/O.
+                                            -->
+                                            <Grid Grid.Column="0" Width="20" Height="20" Margin="0,0,8,0">
+                                                <TextBlock Text="{Binding Converter={StaticResource GlyphConverter}}"
+                                                           Visibility="{Binding Source, ElementName=RowIcon, Converter={StaticResource NullToVisibilityConverter}}">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource GlyphStyle}">
+                                                            <Setter Property="Foreground" Value="{DynamicResource TextTertiaryBrush}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsDirectory}" Value="True">
+                                                                    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                                <imaging:FileIcon x:Name="RowIcon"
+                                                                  Width="16" Height="16"
+                                                                  HorizontalAlignment="Center"
+                                                                  VerticalAlignment="Center"
+                                                                  Entry="{Binding}"
+                                                                  ShowThumbnails="{Binding DataContext.ShowThumbnails,
+                                                                                   RelativeSource={RelativeSource AncestorType=ListView}}" />
+                                            </Grid>
+                                            <!--
+                                                A single inline rename TextBox is mounted into
+                                                RenameHost only for the row being renamed, so
+                                                idle rows carry no TextBox and typing never
+                                                fans out across other rows or reflows the list.
+                                            -->
+                                            <Grid x:Name="RenameHost" Grid.Column="1">
+                                                <TextBlock x:Name="NameLabel"
+                                                           Text="{Binding Name}"
+                                                           VerticalAlignment="Center"
+                                                           TextTrimming="CharacterEllipsis" />
+                                            </Grid>
+                                        </Grid>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <GridViewColumn Header="{DynamicResource S_Col_Size}" Width="78">
+                                <GridViewColumn.HeaderContainerStyle>
+                                    <Style TargetType="GridViewColumnHeader" BasedOn="{StaticResource ColumnHeaderRightStyle}">
+                                        <Setter Property="Tag" Value="Size" />
+                                        <Setter Property="Command" Value="{Binding SortByCommand}" />
+                                        <Setter Property="CommandParameter" Value="{x:Static sorting:SortKey.Size}" />
+                                    </Style>
+                                </GridViewColumn.HeaderContainerStyle>
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Converter={StaticResource SizeConverter}}"
+                                                   HorizontalAlignment="Right"
+                                                   Margin="0,0,12,0"
+                                                   Foreground="{DynamicResource TextSecondaryBrush}" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <GridViewColumn Header="{DynamicResource S_Col_Type}" Width="108">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <!--
+                                            The real shell type description, with the
+                                            derived name as the fallback until the
+                                            background warm-up finishes. TypeNameRevision
+                                            is in the binding purely so bumping it
+                                            re-evaluates these cells in place.
+                                        -->
+                                        <TextBlock VerticalAlignment="Center"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   Foreground="{DynamicResource TextSecondaryBrush}">
+                                            <TextBlock.Text>
+                                                <MultiBinding Converter="{StaticResource ShellTypeNameConverter}">
+                                                    <Binding />
+                                                    <Binding Path="DataContext.TypeNameRevision"
+                                                             RelativeSource="{RelativeSource AncestorType=ListView}" />
+                                                </MultiBinding>
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                                <GridViewColumn.HeaderContainerStyle>
+                                    <Style TargetType="GridViewColumnHeader" BasedOn="{StaticResource ColumnHeaderStyle}">
+                                        <Setter Property="Tag" Value="Type" />
+                                        <Setter Property="Command" Value="{Binding SortByCommand}" />
+                                        <Setter Property="CommandParameter" Value="{x:Static sorting:SortKey.Type}" />
+                                    </Style>
+                                </GridViewColumn.HeaderContainerStyle>
+                            </GridViewColumn>
+
+                            <GridViewColumn Header="{DynamicResource S_Col_DateModified}" Width="140"
+                                            DisplayMemberBinding="{Binding LastWriteLocal, Converter={StaticResource DateConverter}}">
+                                <GridViewColumn.HeaderContainerStyle>
+                                    <Style TargetType="GridViewColumnHeader" BasedOn="{StaticResource ColumnHeaderStyle}">
+                                        <Setter Property="Tag" Value="DateModified" />
+                                        <Setter Property="Command" Value="{Binding SortByCommand}" />
+                                        <Setter Property="CommandParameter" Value="{x:Static sorting:SortKey.DateModified}" />
+                                    </Style>
+                                </GridViewColumn.HeaderContainerStyle>
+                            </GridViewColumn>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+
+                <!-- Rubber-band selection rectangle. A plain overlay rather than an
+                     adorner: it only ever needs to sit on top of this one list, and it
+                     must never take hit-testing away from the rows underneath it. -->
+                <Canvas x:Name="MarqueeLayer" IsHitTestVisible="False">
+                    <Rectangle x:Name="MarqueeBox"
+                               Visibility="Collapsed"
+                               Fill="{DynamicResource SelectionFillBrush}"
+                               Stroke="{DynamicResource AccentBrush}"
+                               StrokeThickness="1"
+                               SnapsToDevicePixels="True" />
+                </Canvas>
+
+                <!-- Empty / error state, drawn over the (empty) list. Only the connect
+                     button takes the mouse: the text must never steal a click from the
+                     list underneath it. -->
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
+                            Visibility="{Binding ErrorText, Converter={StaticResource StringToVisibilityConverter}}">
+                    <TextBlock Style="{StaticResource BodyTextStyle}"
+                               HorizontalAlignment="Center"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap"
+                               Margin="16,0"
+                               Foreground="{DynamicResource TextTertiaryBrush}"
+                               IsHitTestVisible="False"
+                               Text="{Binding ErrorText}" />
+                    <Button x:Name="ConnectButton"
+                            Margin="0,12,0,0"
+                            Padding="14,5"
+                            HorizontalAlignment="Center"
+                            Content="{DynamicResource S_Network_Connect}"
+                            ToolTip="{DynamicResource S_Network_ConnectTip}"
+                            Command="{Binding ConnectCommand}"
+                            Visibility="{Binding CanConnect, Converter={StaticResource BoolToVisibilityConverter}}" />
+                </StackPanel>
+            </Grid>
+
+            <!-- ================================================ status bar -->
+
+            <Border Grid.Row="3" Height="28" Margin="4,2,4,2">
+                <Grid Margin="10,0">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                        <TextBlock Style="{StaticResource StatusTextStyle}"
+                                   Text="{Binding StatusText}" />
+
+                        <!-- Only while the panel is scaled, so it both explains why the
+                             rows look bigger and says what Ctrl+0 would undo. -->
+                        <Border Margin="10,0,0,0"
+                                Padding="5,0"
+                                CornerRadius="3"
+                                VerticalAlignment="Center"
+                                Background="{DynamicResource SubtleHoverBrush}"
+                                Visibility="{Binding DataContext.IsZoomed,
+                                             RelativeSource={RelativeSource AncestorType=views:PanelSlotView},
+                                             Converter={StaticResource BoolToVisibilityConverter}}">
+                            <TextBlock Style="{StaticResource StatusTextStyle}"
+                                       ToolTip="{DynamicResource S_Tip_Zoom}"
+                                       Text="{Binding DataContext.ZoomLabel,
+                                              RelativeSource={RelativeSource AncestorType=views:PanelSlotView}}" />
+                        </Border>
+                    </StackPanel>
+
+                    <TextBlock Style="{StaticResource StatusTextStyle}"
+                               HorizontalAlignment="Right"
+                               Text="{Binding SelectionStatus}" />
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

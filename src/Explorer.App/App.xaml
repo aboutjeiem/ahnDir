@@ -1,0 +1,25 @@
+<Application x:Class="Explorer.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ThemeMode="System">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!--
+                    Index 0 is the active palette and is swapped wholesale when the theme
+                    changes (see App.ApplyPalette). Everything that references a palette
+                    key does so with DynamicResource, which is what makes that swap take
+                    effect without rebuilding any visuals.
+                -->
+                <ResourceDictionary Source="Themes/Palette.Light.xaml" />
+                <!--
+                    And the active language, swapped the same way by Loc.Apply. Every
+                    string the app says of its own is read with DynamicResource, so the
+                    swap re-renders the live window.
+                -->
+                <ResourceDictionary Source="Themes/Strings.en.xaml" />
+                <ResourceDictionary Source="Themes/Controls.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

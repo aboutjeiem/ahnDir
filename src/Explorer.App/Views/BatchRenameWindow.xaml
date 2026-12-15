@@ -1,0 +1,208 @@
+<Window x:Class="Explorer.App.Views.BatchRenameWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Width="860" Height="600"
+        MinWidth="560" MinHeight="380"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        FontFamily="{StaticResource AppFontFamily}"
+        TextOptions.TextFormattingMode="Ideal"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        Background="{DynamicResource AppFallbackBackgroundBrush}"
+        PreviewKeyDown="Window_PreviewKeyDown">
+
+    <!--
+        Batch rename: what to find and what to put instead, with options, over a preview of
+        every selected item's new name that follows each keystroke. Rename is enabled only
+        when every row is either unchanged or ready.
+    -->
+
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- ================================================ what to change -->
+
+        <Border Grid.Row="0"
+                Padding="12,10"
+                Background="{DynamicResource SolidSurfaceBrush}"
+                BorderBrush="{DynamicResource CardStrokeBrush}"
+                BorderThickness="1"
+                CornerRadius="6">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0"
+                           Text="{DynamicResource S_Rename_Find}"
+                           Style="{StaticResource BodyTextStyle}"
+                           VerticalAlignment="Center" Margin="0,0,12,0" />
+                <Border Grid.Row="0" Grid.Column="1" Height="30" Margin="0,3"
+                        Background="{DynamicResource LayerFillBrush}"
+                        BorderBrush="{DynamicResource CardStrokeBrush}"
+                        BorderThickness="1" CornerRadius="4">
+                    <TextBox x:Name="FindBox"
+                             Style="{StaticResource AddressBoxStyle}"
+                             FontFamily="Cascadia Mono, Consolas, Malgun Gothic"
+                             TextChanged="Input_Changed" />
+                </Border>
+
+                <TextBlock Grid.Row="1" Grid.Column="0"
+                           Text="{DynamicResource S_Rename_Replace}"
+                           Style="{StaticResource BodyTextStyle}"
+                           VerticalAlignment="Center" Margin="0,0,12,0" />
+                <Border Grid.Row="1" Grid.Column="1" Height="30" Margin="0,3"
+                        Background="{DynamicResource LayerFillBrush}"
+                        BorderBrush="{DynamicResource CardStrokeBrush}"
+                        BorderThickness="1" CornerRadius="4">
+                    <TextBox x:Name="ReplaceBox"
+                             Style="{StaticResource AddressBoxStyle}"
+                             FontFamily="Cascadia Mono, Consolas, Malgun Gothic"
+                             TextChanged="Input_Changed" />
+                </Border>
+
+                <WrapPanel Grid.Row="2" Grid.Column="1" Margin="0,8,0,0">
+                    <CheckBox x:Name="RegexCheck"
+                              Content="{DynamicResource S_Rename_Regex}"
+                              Style="{StaticResource SettingsCheckBoxStyle}"
+                              Margin="0,0,18,0"
+                              Checked="Input_Changed" Unchecked="Input_Changed" />
+                    <CheckBox x:Name="MatchCaseCheck"
+                              Content="{DynamicResource S_Rename_MatchCase}"
+                              Style="{StaticResource SettingsCheckBoxStyle}"
+                              Margin="0,0,18,0"
+                              Checked="Input_Changed" Unchecked="Input_Changed" />
+                    <CheckBox x:Name="ExtensionCheck"
+                              Content="{DynamicResource S_Rename_Extension}"
+                              Style="{StaticResource SettingsCheckBoxStyle}"
+                              Margin="0,0,18,0"
+                              Checked="Input_Changed" Unchecked="Input_Changed" />
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="{DynamicResource S_Rename_Start}"
+                                   Style="{StaticResource BodyTextStyle}"
+                                   VerticalAlignment="Center" Margin="0,0,8,0" />
+                        <Border Width="56" Height="26"
+                                Background="{DynamicResource LayerFillBrush}"
+                                BorderBrush="{DynamicResource CardStrokeBrush}"
+                                BorderThickness="1" CornerRadius="4">
+                            <TextBox x:Name="StartBox"
+                                     Style="{StaticResource AddressBoxStyle}"
+                                     Text="1"
+                                     TextChanged="Input_Changed" />
+                        </Border>
+                    </StackPanel>
+                </WrapPanel>
+
+                <TextBlock Grid.Row="3" Grid.Column="1"
+                           Text="{DynamicResource S_Rename_Hint}"
+                           Style="{StaticResource SettingsHintStyle}"
+                           TextWrapping="Wrap"
+                           Margin="0,8,0,0" />
+
+                <TextBlock x:Name="PatternError"
+                           Grid.Row="4" Grid.Column="1"
+                           Style="{StaticResource SettingsHintStyle}"
+                           Foreground="{DynamicResource ErrorBrush}"
+                           TextWrapping="Wrap"
+                           Margin="0,6,0,0"
+                           Visibility="Collapsed" />
+            </Grid>
+        </Border>
+
+        <!-- ================================================ preview -->
+
+        <Border Grid.Row="1"
+                Margin="0,10,0,0"
+                Background="{DynamicResource SolidSurfaceBrush}"
+                BorderBrush="{DynamicResource CardStrokeBrush}"
+                BorderThickness="1"
+                CornerRadius="6">
+            <ListView x:Name="PreviewList"
+                      Style="{StaticResource FileListStyle}"
+                      VirtualizingPanel.IsVirtualizing="True"
+                      VirtualizingPanel.VirtualizationMode="Recycling">
+                <ListView.View>
+                    <GridView AllowsColumnReorder="False"
+                              ColumnHeaderContainerStyle="{StaticResource ColumnHeaderStyle}">
+                        <GridViewColumn x:Name="OldColumn" Width="320">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding Glyph}"
+                                                   Style="{StaticResource GlyphStyle}"
+                                                   Width="20"
+                                                   Foreground="{DynamicResource TextTertiaryBrush}" />
+                                        <TextBlock Text="{Binding OldName}"
+                                                   Style="{StaticResource BodyTextStyle}"
+                                                   Margin="6,0,0,0"
+                                                   TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn x:Name="NewColumn" Width="320">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding NewName}"
+                                               FontWeight="{Binding Weight}"
+                                               Style="{StaticResource BodyTextStyle}"
+                                               TextTrimming="CharacterEllipsis" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn x:Name="StatusColumn" Width="150">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding StatusText}"
+                                               Foreground="{Binding Brush}"
+                                               Style="{StaticResource BodyTextStyle}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </Border>
+
+        <!-- ================================================ summary and run -->
+
+        <Grid Grid.Row="2" Margin="2,10,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="SummaryText"
+                       Style="{StaticResource BodyTextStyle}"
+                       VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button x:Name="RunButton"
+                        Content="{DynamicResource S_Rename_Run}"
+                        Padding="18,6" Margin="0,0,8,0"
+                        FontWeight="SemiBold"
+                        IsDefault="True"
+                        IsEnabled="False"
+                        Click="Run_Click" />
+                <Button Content="{DynamicResource S_Rename_Cancel}"
+                        Padding="14,6"
+                        IsCancel="True" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

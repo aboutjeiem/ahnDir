@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Plain net10.0-windows on purpose: everything native here goes through P/Invoke,
+         so we avoid the net10.0-windows10.0.x TFM and the WinRT projection reference pack
+         it drags in. Nothing in the app needs WinRT yet. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <!-- WPF0001: ThemeMode is still marked experimental; we opt in deliberately. -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+    <TieredPGO>true</TieredPGO>
+    <Product>ahnDir</Product>
+    <Company>ahnDir</Company>
+  </PropertyGroup>
+</Project>

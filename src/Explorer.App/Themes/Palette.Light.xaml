@@ -1,0 +1,48 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        Light palette, named and valued after the Windows 11 Fluent design tokens so the
+        app sits naturally next to File Explorer and Settings.
+
+        The alpha values are not decorative: the layer and subtle fills are deliberately
+        translucent so the Mica backdrop shows through them. Replacing any of these with
+        an opaque colour is what makes a WPF app look flat and "not quite native".
+    -->
+
+    <!-- Surfaces -->
+    <SolidColorBrush x:Key="AppFallbackBackgroundBrush" Color="#F3F3F3" />
+    <SolidColorBrush x:Key="LayerFillBrush" Color="#80FFFFFF" />
+    <SolidColorBrush x:Key="LayerFillStrongBrush" Color="#B3FFFFFF" />
+    <SolidColorBrush x:Key="SolidSurfaceBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="CardStrokeBrush" Color="#0F000000" />
+    <SolidColorBrush x:Key="DividerStrokeBrush" Color="#13000000" />
+
+    <!-- Text -->
+    <!-- Darker than the Fluent defaults (E4 / 9E / 72): those read washed out against
+         white in the dense rows of a file list: the type, size and date columns and the
+         background tabs above all. -->
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F2000000" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#C2000000" />
+    <SolidColorBrush x:Key="TextTertiaryBrush" Color="#99000000" />
+    <SolidColorBrush x:Key="TextDisabledBrush" Color="#5C000000" />
+
+    <!-- Interaction -->
+    <SolidColorBrush x:Key="SubtleHoverBrush" Color="#0A000000" />
+    <SolidColorBrush x:Key="SubtlePressedBrush" Color="#06000000" />
+
+    <!-- Accent (Windows 11 default blue; phase 7 reads the real system accent) -->
+    <Color x:Key="AccentColor">#0067C0</Color>
+    <SolidColorBrush x:Key="AccentBrush" Color="#0067C0" />
+    <SolidColorBrush x:Key="AccentTextBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="SelectionFillBrush" Color="#1A0067C0" />
+    <SolidColorBrush x:Key="SelectionFillInactiveBrush" Color="#0F000000" />
+    <SolidColorBrush x:Key="SelectionHoverBrush" Color="#260067C0" />
+
+    <!-- Status -->
+    <SolidColorBrush x:Key="ErrorBrush" Color="#C42B1C" />
+    <SolidColorBrush x:Key="SuccessBrush" Color="#0F7B0F" />
+    <SolidColorBrush x:Key="WarningBrush" Color="#9D5D00" />
+    <SolidColorBrush x:Key="ErrorFillBrush" Color="#14C42B1C" />
+
+</ResourceDictionary>
