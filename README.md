@@ -565,7 +565,7 @@ Every copy, move, delete, rename and new folder goes through the shell's
 `IFileOperation` and is written to the operation history (`Ctrl`+`H`, the clock icon at
 the top right; `history.jsonl` beside `settings.json`, the last 500).
 
-A copy, move or delete also gets a **toast** under the history icon while it runs: what
+A copy, move or delete also gets a **toast** at the bottom-right above the status bar while it runs: what
 it is and where it goes, a progress bar with the percentage and the item being worked
 on, then the result -- done in green, failed in red with the shell's error, cancelled in
 amber -- for 4 seconds (10 for a failure), or until its x is clicked. Clicking a toast
@@ -579,9 +579,9 @@ they finish before a toast could be read.
   reports go out at most ten a second and an item's name is only read when one is due.
 - The shell's own progress dialog still appears for a long operation: it is where the
   user pauses, cancels and answers "replace or skip", which the toast does not try to be.
-- The toast's right edge is kept at the history icon's right edge as the window is
-  resized; its result timer is a one-shot that stops as it fires, so nothing stays armed
-  once the toasts are gone.
+- Anchoring toasts at the bottom-right keeps panel tabs, toolbars and column headers
+  clickable during transfers; each result timer is a one-shot that stops as it fires, so
+  nothing stays armed once the toasts are gone.
 
 ## Search
 

@@ -1017,23 +1017,9 @@ public partial class MainWindow : Window
     // ---------------------------------------------------------------- operation toasts
 
     /// <summary>
-    /// Shows the toasts and keeps them lined up under the history button, whose distance
-    /// from the right edge only changes with the window's width.
+    /// Wires operation progress toasts to the bottom-right overlay host.
     /// </summary>
-    private void SetUpToasts()
-    {
-        ToastHost.ItemsSource = OperationToasts.Instance.Items;
-        if (ToastHost.Parent is FrameworkElement host) host.SizeChanged += (_, _) => AlignToasts();
-    }
-
-    private void AlignToasts()
-    {
-        if (!HistoryButton.IsVisible || ToastHost.Parent is not FrameworkElement host || host.ActualWidth <= 0) return;
-
-        double right = host.ActualWidth - HistoryButton.TranslatePoint(new Point(HistoryButton.ActualWidth, 0), host).X;
-        right = Math.Max(8, right - 2);
-        if (Math.Abs(ToastHost.Margin.Right - right) > 0.5) ToastHost.Margin = new Thickness(0, 2, right, 0);
-    }
+    private void SetUpToasts() => ToastHost.ItemsSource = OperationToasts.Instance.Items;
 
     private void Toast_MouseLeftButtonUp(object sender, MouseButtonEventArgs e) => OpenHistoryWindow();
 

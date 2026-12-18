@@ -413,20 +413,21 @@
 
         <!-- ==================================================== operation toasts
 
-             One card per copy, move or delete, stacked under the history button (the
-             right margin is set in code to line up with it): a progress bar while it
-             runs, then the result for a few seconds. Click opens the history. -->
+             One card per copy, move or delete, anchored at the bottom-right above the
+             panel status bar so it never blocks panel tabs, toolbars or column headers:
+             a progress bar while it runs, then the result for a few seconds. Click
+             opens the history. -->
         <ItemsControl x:Name="ToastHost"
                       Grid.Row="1"
                       Width="340"
                       HorizontalAlignment="Right"
-                      VerticalAlignment="Top"
-                      Margin="0,2,8,0"
+                      VerticalAlignment="Bottom"
+                      Margin="0,0,20,38"
                       Panel.ZIndex="100"
                       Focusable="False">
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                    <Border Margin="0,0,0,8"
+                    <Border Margin="0,8,0,0"
                             Padding="12,10,6,10"
                             CornerRadius="8"
                             Background="{DynamicResource SolidSurfaceBrush}"

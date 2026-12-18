@@ -2022,9 +2022,9 @@ internal static class SelfTest
     }
 
     /// <summary>
-    /// The toast under the history button: a real copy through a panel shows one, it gets
+    /// Operation toast at bottom-right: a real copy through a panel shows one, it gets
     /// progress from the shell's sink, ends at 100% with a result and goes away; rename gets
-    /// none; a failure stays up; and the card lines up with the history button.
+    /// none; a failure stays up; and the card stays anchored at the bottom-right clear of tabs.
     /// </summary>
     private static async Task TestOperationToasts(FilePanelViewModel panel, string root, string inbox)
     {
@@ -2062,13 +2062,18 @@ internal static class SelfTest
             var main = System.Windows.Application.Current?.MainWindow as MainWindow;
             bool onScreen = main is not null && main.ToastHost.Items.Count >= 1;
 
-            // Lined up: the card's right edge at the history button's right edge.
-            bool aligned = false;
+            // Anchored at bottom-right above the status bar, never covering panel tabs at the top.
+            bool anchoredBottomRight = false;
             if (main is not null && main.ToastHost.Parent is System.Windows.FrameworkElement host)
             {
-                double button = main.HistoryButton.TranslatePoint(new System.Windows.Point(main.HistoryButton.ActualWidth, 0), host).X;
-                double card = main.ToastHost.TranslatePoint(new System.Windows.Point(main.ToastHost.ActualWidth, 0), host).X;
-                aligned = Math.Abs(button - card) <= 4;
+                var topLeft = main.ToastHost.TranslatePoint(new System.Windows.Point(0, 0), host);
+                var bottomRight = main.ToastHost.TranslatePoint(
+                    new System.Windows.Point(main.ToastHost.ActualWidth, main.ToastHost.ActualHeight), host);
+                double rightGap = host.ActualWidth - bottomRight.X;
+                double bottomGap = host.ActualHeight - bottomRight.Y;
+                anchoredBottomRight = Math.Abs(rightGap - 20) <= 4
+                                      && Math.Abs(bottomGap - 38) <= 4
+                                      && topLeft.Y > host.ActualHeight / 2;
             }
 
             // The toast is finished by the shell's own completion callback, which can
@@ -2101,10 +2106,10 @@ internal static class SelfTest
             toasts.Finish(failing, Shell.Interop.FileOperationResult.Fail(-1, "Item not found"));
             bool failed = failing is { State: Operations.ToastState.Failed, Detail: "Item not found" };
 
-            Report("operation toast: shows, gets progress, finishes, leaves; aligned under history",
-                shownWhileRunning && reports >= 1 && finished && onScreen && aligned && gone && noRenameToast && failed,
+            Report("operation toast: shows, gets progress, finishes, leaves; anchored bottom-right",
+                shownWhileRunning && reports >= 1 && finished && onScreen && anchoredBottomRight && gone && noRenameToast && failed,
                 $"shown={shownWhileRunning}, reports={reports}, finished={finished} ({seen?.State}, items {seen?.ItemsDone}, " +
-                $"fraction {seen?.Fraction:0.00}, '{seen?.Title}'), on screen={onScreen}, aligned={aligned}, gone={gone}, " +
+                $"fraction {seen?.Fraction:0.00}, '{seen?.Title}'), on screen={onScreen}, bottomRight={anchoredBottomRight}, gone={gone}, " +
                 $"no rename toast={noRenameToast}, failed={failed}");
 
             if (failing is not null) toasts.Dismiss(failing);
